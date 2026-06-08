@@ -1,160 +1,878 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO TÉCNICO PARA GOOGLE Y MOTORES DE IA -->
-    <meta name="description" content="EREBOR CORE: Taller de Metalmecánica y Mecanizado CNC en Arequipa. Especialistas en tornería, fresado, fabricación de engranajes, mantenimiento de equipos CNC y retrofit con LinuxCNC y tarjetas MESA para el sector minero e industrial.">
-    <meta name="keywords" content="mecanizado cnc arequipa, taller metalmecanico arequipa, torneria, fabricacion de piezas industriales, retrofit cnc peru, linuxcnc, tarjetas mesa, mantenimiento cnc, ingenieria inversa, erebor core">
-    <meta name="author" content="Daniel Aguedo - Erebor Core">
-    <meta name="robots" content="index, follow">
-    <meta name="google-site-verification" content="hgcZf_OuCbrVS3u1QtdFeV2xdTd4oKgEg8ZkfP_lEkw" />
-    
-    <!-- ETIQUETAS PARA COMPARTIR EN REDES/WHATSAPP (Open Graph) -->
-    <meta property="og:title" content="EREBOR CORE | Ingeniería de Precisión y Retrofit CNC">
-    <meta property="og:description" content="Soluciones de mecanizado CNC, fabricación de piezas y modernización de maquinaria con LinuxCNC en Arequipa.">
-    <meta property="og:url" content="https://ereborcore.com">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="EREBOR CORE">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>EREBOR CORE | Ingeniería de Precisión</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="css/style.css">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <meta name="description" content="EREBOR CORE: Taller de Metalmecánica y Mecanizado CNC en Arequipa. Especialistas en tornería, fresado, fundición de bronce y aluminio, fabricación de engranajes, mantenimiento de equipos CNC y retrofit con LinuxCNC y tarjetas MESA para el sector minero e industrial.">
+  <meta name="keywords" content="mecanizado cnc arequipa, taller metalmecanico arequipa, torneria, fundicion bronce aluminio, fabricacion de piezas industriales, retrofit cnc peru, linuxcnc, tarjetas mesa, mantenimiento cnc, ingenieria inversa, erebor core">
+  <meta name="author" content="Daniel Aguedo - Erebor Core">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="hgcZf_OuCbrVS3u1QtdFeV2xdTd4oKgEg8ZkfP_lEkw" />
+
+  <meta property="og:title" content="EREBOR CORE | Ingeniería de Precisión y Retrofit CNC">
+  <meta property="og:description" content="Mecanizado CNC, fundición de aleaciones y modernización de maquinaria con LinuxCNC en Arequipa.">
+  <meta property="og:url" content="https://ereborcore.com">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EREBOR CORE">
+
+  <title>EREBOR CORE | Ingeniería de Precisión</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="logo">EREBOR <span class="accent">CORE</span></div>
-        <ul class="nav-links">
-            <li><a href="#servicios">Capacidades</a></li>
-            <li><a href="#proceso">Proceso</a></li>
-            <li><a href="https://wa.me/51950121401?text=Hola,%20vengo%20de%20la%20web%20y%20deseo%20una%20cotización." target="_blank" rel="noopener noreferrer" class="btn-nav"><i class="fab fa-whatsapp"></i> Cotizar Ahora</a></li>
-        </ul>
-    </nav>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-bar" aria-hidden="true">
+    <div class="scroll-bar__fill" id="scrollFill"></div>
+  </div>
 
-    <header class="hero">
-        <div class="hero-content">
-            <h1>INGENIERÍA DE <span class="text-outline">PRECISIÓN</span></h1>
-            <p>Fabricación de piezas industriales, mecanizado CNC y automatización de maquinaria en Arequipa.</p>
-            <div class="hero-buttons">
-                <a href="https://wa.me/51950121401?text=Hola%20Erebor%20Core,%20vengo%20de%20la%20web%20y%20deseo%20cotizar%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="btn-primary">
-                    <i class="fab fa-whatsapp"></i> Cotizar por WhatsApp
-                </a>
-                <a href="#servicios" class="btn-secondary">Ver Capacidades</a>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#" class="logo" aria-label="Erebor Core – inicio">
+        EREBOR <span class="logo__accent">CORE</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#servicios">Capacidades</a></li>
+        <li><a href="#materiales">Materiales</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li>
+          <a href="https://wa.me/51950121401?text=Hola,%20vengo%20de%20la%20web%20y%20deseo%20una%20cotización."
+             target="_blank" rel="noopener noreferrer" class="btn-nav">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> Cotizar
+          </a>
+        </li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul role="list">
+      <li><a href="#servicios" class="mobile-link">Capacidades</a></li>
+      <li><a href="#materiales" class="mobile-link">Materiales</a></li>
+      <li><a href="#proceso" class="mobile-link">Proceso</a></li>
+      <li><a href="#proyectos" class="mobile-link">Proyectos</a></li>
+      <li><a href="#contacto" class="mobile-link">Contacto</a></li>
+      <li>
+        <a href="https://wa.me/51950121401?text=Hola,%20vengo%20de%20la%20web%20y%20deseo%20una%20cotización."
+           target="_blank" rel="noopener noreferrer" class="mobile-cta">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> Cotizar por WhatsApp
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <!--
+  ┌──────────────────────────────────────────────────────────────┐
+  │  FONDO HERO — Reemplazar con una foto o video HD del taller  │
+  │                                                              │
+  │  OPCIÓN FOTO:                                                │
+  │    Agrega dentro de .hero__media:                            │
+  │    <img src="img/cnc-taller.jpg"                             │
+  │         alt="Torno CNC en operación — Erebor Core Arequipa"  │
+  │         class="hero__photo">                                 │
+  │                                                              │
+  │  OPCIÓN VIDEO (mayor impacto visual):                        │
+  │    <video class="hero__video" autoplay muted loop playsinline>│
+  │      <source src="video/cnc-taller.mp4" type="video/mp4">   │
+  │    </video>                                                  │
+  └──────────────────────────────────────────────────────────────┘
+  -->
+  <section class="hero" id="hero">
+    <div class="hero__media" aria-hidden="true">
+      <!-- Foto o video del taller irán aquí -->
+    </div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <div class="hero__eyebrow reveal">
+        <span class="eyebrow-line"></span>
+        AREQUIPA, PERÚ &nbsp;·&nbsp; B2B INDUSTRIAL
+        <span class="eyebrow-line"></span>
+      </div>
+
+      <h1 class="hero__title reveal">
+        INGENIERÍA<br>DE <span class="title-stroke">PRECISIÓN</span>
+      </h1>
+
+      <p class="hero__sub reveal">
+        Mecanizado CNC, fundición de aleaciones y retrofit de maquinaria
+        para la industria minera y energética del Perú.
+      </p>
+
+      <div class="hero__actions reveal">
+        <a href="https://wa.me/51950121401?text=Hola%20Erebor%20Core,%20vengo%20de%20la%20web%20y%20deseo%20cotizar%20un%20proyecto."
+           target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> Cotizar Proyecto
+        </a>
+        <a href="#servicios" class="btn btn--ghost">
+          Ver Capacidades
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+    </div>
+  </section>
+
+  <!-- ===== STATS BAR ===== -->
+  <section class="stats-bar" aria-label="Estadísticas clave">
+    <div class="stats-bar__inner">
+      <div class="stat reveal" style="--d:0s">
+        <span class="stat__num" data-target="7" data-prefix="+" data-suffix="">0</span>
+        <span class="stat__label">Años de<br>Experiencia</span>
+      </div>
+      <div class="stat-sep" aria-hidden="true"></div>
+      <div class="stat reveal" style="--d:0.1s">
+        <span class="stat__num stat__num--fixed">±0.01<span class="stat__unit">mm</span></span>
+        <span class="stat__label">Tolerancia<br>Mínima</span>
+      </div>
+      <div class="stat-sep" aria-hidden="true"></div>
+      <div class="stat reveal" style="--d:0.2s">
+        <span class="stat__num" data-target="50" data-prefix="+" data-suffix="">0</span>
+        <span class="stat__label">Proyectos<br>Ejecutados</span>
+      </div>
+      <div class="stat-sep" aria-hidden="true"></div>
+      <div class="stat reveal" style="--d:0.3s">
+        <span class="stat__num" data-target="5" data-suffix="">0</span>
+        <span class="stat__label">Sectores<br>Atendidos</span>
+        <span class="stat__sectors">Minería · Construcción · Metalmecánica<br>Alimentario · Tecnología</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="servicios" class="section">
+    <div class="section__inner">
+      <header class="section__head reveal">
+        <div class="section__tag">CAP_01</div>
+        <h2>CAPACIDADES TÉCNICAS</h2>
+        <p>Soluciones integrales de manufactura para la industria minera, energética y automatización.</p>
+      </header>
+
+      <div class="services-grid">
+
+        <!-- CARD 01 -->
+        <article class="svc-card reveal" style="--d:0s">
+          <!--
+            FOTO 01: Torno o fresadora CNC en operación.
+            Para añadirla: reemplaza el div.img-ph con:
+            <img src="img/mecanizado-cnc.jpg" alt="Mecanizado CNC de alta precisión" loading="lazy" class="svc-photo">
+          -->
+          <figure class="svc-card__img">
+            <div class="img-ph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+              </svg>
+              <span>AÑADIR FOTO</span>
             </div>
+          </figure>
+          <div class="svc-card__body">
+            <div class="svc-card__num">01</div>
+            <div class="svc-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+              </svg>
+            </div>
+            <h3>Mecanizado CNC</h3>
+            <p>Torneado y fresado de alta precisión para ejes, bujes, engranajes y piezas complejas. Tolerancias estrictas y acabados industriales certificados.</p>
+            <div class="svc-tags"><span>TORNO</span><span>FRESADORA</span><span>CILINDRADO</span></div>
+          </div>
+        </article>
+
+        <!-- CARD 02 -->
+        <article class="svc-card reveal" style="--d:0.08s">
+          <!--
+            FOTO 02: Proceso de fundición de bronce o aluminio, lingotes, moldes.
+            Para añadirla: reemplaza el div.img-ph con:
+            <img src="img/fundicion-bronce.jpg" alt="Fundición de bronce en Arequipa" loading="lazy" class="svc-photo">
+          -->
+          <figure class="svc-card__img">
+            <div class="img-ph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <path d="M12 2C8.5 2 6 5 6 8c0 4 6 10 6 10s6-6 6-10c0-3-2.5-6-6-6z"/>
+                <circle cx="12" cy="8" r="2"/>
+              </svg>
+              <span>AÑADIR FOTO</span>
+            </div>
+          </figure>
+          <div class="svc-card__body">
+            <div class="svc-card__num">02</div>
+            <div class="svc-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M12 2C8 2 4 5 4 9c0 5 8 13 8 13s8-8 8-13c0-4-4-7-8-7z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+            </div>
+            <h3>Fundición de Metales</h3>
+            <p>Fundición de bronce (CuSn10, CuSn12) y aleaciones de aluminio para componentes industriales. Moldes a medida y control de calidad metalúrgico.</p>
+            <div class="svc-tags"><span>BRONCE</span><span>ALUMINIO</span><span>MOLDES</span></div>
+          </div>
+        </article>
+
+        <!-- CARD 03 -->
+        <article class="svc-card reveal" style="--d:0.16s">
+          <!--
+            FOTO 03: Pantalla con modelado CAD 3D, o técnico con planos.
+            Para añadirla: reemplaza el div.img-ph con:
+            <img src="img/cad-cam.jpg" alt="Diseño CAD/CAM — Ingeniería inversa" loading="lazy" class="svc-photo">
+          -->
+          <figure class="svc-card__img">
+            <div class="img-ph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/>
+                <polygon points="12 8 17 11 17 17 12 20 7 17 7 11"/>
+              </svg>
+              <span>AÑADIR FOTO</span>
+            </div>
+          </figure>
+          <div class="svc-card__body">
+            <div class="svc-card__num">03</div>
+            <div class="svc-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/>
+                <polygon points="12 8 17 11 17 17 12 20 7 17 7 11"/>
+              </svg>
+            </div>
+            <h3>Diseño CAD/CAM</h3>
+            <p>Digitalización de planos, modelado 3D e ingeniería inversa. Fabricamos el repuesto exacto incluso sin planos originales disponibles.</p>
+            <div class="svc-tags"><span>CAD 3D</span><span>CAM</span><span>ING. INVERSA</span></div>
+          </div>
+        </article>
+
+        <!-- CARD 04 -->
+        <article class="svc-card reveal" style="--d:0.24s">
+          <!--
+            FOTO 04: Chispa de corte EDM o haz láser sobre una pieza.
+            Para añadirla: reemplaza el div.img-ph con:
+            <img src="img/edm-laser.jpg" alt="Corte por electroerosión EDM" loading="lazy" class="svc-photo">
+          -->
+          <figure class="svc-card__img">
+            <div class="img-ph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+              <span>AÑADIR FOTO</span>
+            </div>
+          </figure>
+          <div class="svc-card__body">
+            <div class="svc-card__num">04</div>
+            <div class="svc-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <h3>Corte Láser y EDM</h3>
+            <p>Corte por electroerosión por hilo (wire EDM) y tecnología láser para perfiles complejos, matrices y espesores de alta exigencia dimensional.</p>
+            <div class="svc-tags"><span>LÁSER</span><span>HILO EDM</span><span>MATRICES</span></div>
+          </div>
+        </article>
+
+        <!-- CARD 05 -->
+        <article class="svc-card reveal" style="--d:0.32s">
+          <!--
+            FOTO 05: Técnico revisando o reparando equipo CNC.
+            Para añadirla: reemplaza el div.img-ph con:
+            <img src="img/mantenimiento-cnc.jpg" alt="Mantenimiento de equipo CNC" loading="lazy" class="svc-photo">
+          -->
+          <figure class="svc-card__img">
+            <div class="img-ph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+              </svg>
+              <span>AÑADIR FOTO</span>
+            </div>
+          </figure>
+          <div class="svc-card__body">
+            <div class="svc-card__num">05</div>
+            <div class="svc-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <h3>Mantenimiento y Recuperación</h3>
+            <p>Diagnóstico de equipos CNC, reparación de componentes mecánicos y recuperación geométrica de piezas desgastadas en campo o taller.</p>
+            <div class="svc-tags"><span>DIAGNÓSTICO</span><span>REPARACIÓN</span><span>RECUPERACIÓN</span></div>
+          </div>
+        </article>
+
+        <!-- CARD 06 -->
+        <article class="svc-card reveal" style="--d:0.40s">
+          <!--
+            FOTO 06: Panel de control LinuxCNC instalado, o máquina retrofiteada.
+            Para añadirla: reemplaza el div.img-ph con:
+            <img src="img/retrofit-cnc.jpg" alt="Retrofit CNC con LinuxCNC — Arequipa" loading="lazy" class="svc-photo">
+          -->
+          <figure class="svc-card__img">
+            <div class="img-ph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <rect x="4" y="4" width="16" height="16" rx="1"/>
+                <rect x="9" y="9" width="6" height="6"/>
+                <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>
+              </svg>
+              <span>AÑADIR FOTO</span>
+            </div>
+          </figure>
+          <div class="svc-card__body">
+            <div class="svc-card__num">06</div>
+            <div class="svc-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <rect x="4" y="4" width="16" height="16" rx="1"/>
+                <rect x="9" y="9" width="6" height="6"/>
+                <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>
+              </svg>
+            </div>
+            <h3>Retrofit CNC y Automatización</h3>
+            <p>Repotenciación de maquinaria obsoleta integrando controladores LinuxCNC y hardware MESA. Modernizamos tu línea de producción a costo accesible.</p>
+            <div class="svc-tags"><span>LINUXCNC</span><span>MESA</span><span>PLC</span></div>
+          </div>
+        </article>
+
+        <!-- CARD 07 -->
+        <article class="svc-card reveal" style="--d:0.48s">
+          <!--
+            FOTO 07: Pantalla con sitio web industrial, diseño de marca o taller con computadora.
+            Para añadirla: reemplaza el div.img-ph con:
+            <img src="img/desarrollo-web.jpg" alt="Desarrollo web industrial — Erebor Core" loading="lazy" class="svc-photo">
+          -->
+          <figure class="svc-card__img">
+            <div class="img-ph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <rect x="2" y="3" width="20" height="14" rx="1"/>
+                <path d="M8 21h8M12 17v4"/>
+                <path d="M7 8l3 3-3 3M13 14h4"/>
+              </svg>
+              <span>AÑADIR FOTO</span>
+            </div>
+          </figure>
+          <div class="svc-card__body">
+            <div class="svc-card__num">07</div>
+            <div class="svc-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <rect x="2" y="3" width="20" height="14" rx="1"/>
+                <path d="M8 21h8M12 17v4"/>
+                <path d="M7 8l3 3-3 3M13 14h4"/>
+              </svg>
+            </div>
+            <h3>Desarrollo Web Industrial</h3>
+            <p>Diseño y desarrollo de sitios corporativos premium, landing pages B2B y la infraestructura digital que talleres e ingenierías necesitan para competir en el mercado actual.</p>
+            <div class="svc-tags"><span>SITIO CORPORATIVO</span><span>B2B</span><span>INFRAESTRUCTURA</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MATERIALS ===== -->
+  <section id="materiales" class="section section--alt">
+    <div class="section__inner">
+      <header class="section__head reveal">
+        <div class="section__tag">MAT_02</div>
+        <h2>MATERIALES Y ALEACIONES</h2>
+        <p>Trabajamos con los materiales que la industria pesada exige. Cada aleación seleccionada y verificada para su aplicación específica.</p>
+      </header>
+
+      <div class="mat-grid">
+
+        <!-- MATERIAL 01 — BRONCE -->
+        <!--
+          FOTO: Pieza fundida en bronce — cojinete, buje o engranaje.
+          Para añadirla: reemplaza el div.img-ph--bronze con:
+          <img src="img/bronce-fundicion.jpg" alt="Fundición de bronce — Aleaciones CuSn" loading="lazy" class="mat-photo">
+        -->
+        <div class="mat-card reveal" style="--d:0s">
+          <figure class="mat-card__img">
+            <div class="img-ph img-ph--bronze" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>
+                <line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/>
+                <line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/>
+              </svg>
+              <span>AÑADIR FOTO · BRONCE</span>
+            </div>
+          </figure>
+          <div class="mat-card__body">
+            <div class="mat-card__head">
+              <div class="mat-icon mat-icon--bronze" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>
+                  <line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/>
+                  <line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/>
+                </svg>
+              </div>
+              <div>
+                <div class="mat-badge">FUNDICIÓN</div>
+                <h3>Aleaciones de Bronce</h3>
+              </div>
+            </div>
+            <div class="alloy-list">
+              <div class="alloy-row">
+                <span class="alloy-id">SAE 954</span>
+                <span class="alloy-desc">Bronce al Aluminio · Alta dureza y resistencia al desgaste</span>
+              </div>
+              <div class="alloy-row">
+                <span class="alloy-id">SAE 64</span>
+                <span class="alloy-desc">Bronce Fosforoso · Cojinetes, bujes y engranajes de precisión</span>
+              </div>
+              <div class="alloy-row">
+                <span class="alloy-id">Al S.1000</span>
+                <span class="alloy-desc">Aluminio Serie 1000 y Serie 4000 · Uso estructural e industrial</span>
+              </div>
+            </div>
+            <div class="mat-apps">
+              <span>Bujes</span><span>Cojinetes</span><span>Engranajes</span><span>Tuercas</span>
+            </div>
+          </div>
         </div>
-        <div class="hero-overlay"></div> 
-    </header>
 
-    <section id="servicios" class="section-container">
-        <div class="section-header">
-            <h2>NUESTRAS CAPACIDADES TÉCNICAS</h2>
-            <div class="divider"></div>
-            <p>Soluciones integrales de manufactura para la industria minera, textil y automatización.</p>
+        <!-- MATERIAL 02 — ALUMINIO -->
+        <!--
+          FOTO: Componente mecanizado en aluminio, viruta de aluminio, o estructura.
+          Para añadirla: reemplaza el div.img-ph--alum con:
+          <img src="img/aluminio-mecanizado.jpg" alt="Mecanizado de aleaciones de aluminio" loading="lazy" class="mat-photo">
+        -->
+        <div class="mat-card reveal" style="--d:0.12s">
+          <figure class="mat-card__img">
+            <div class="img-ph img-ph--alum" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/>
+                <polygon points="12 8 17 11 17 17 12 20 7 17 7 11"/>
+              </svg>
+              <span>AÑADIR FOTO · ALUMINIO</span>
+            </div>
+          </figure>
+          <div class="mat-card__body">
+            <div class="mat-card__head">
+              <div class="mat-icon mat-icon--alum" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/>
+                  <polygon points="12 8 17 11 17 17 12 20 7 17 7 11"/>
+                </svg>
+              </div>
+              <div>
+                <div class="mat-badge">MECANIZADO</div>
+                <h3>Aleaciones de Aluminio</h3>
+              </div>
+            </div>
+            <div class="alloy-list">
+              <div class="alloy-row">
+                <span class="alloy-id">Al 6061</span>
+                <span class="alloy-desc">Estructural · Excelente maquinabilidad</span>
+              </div>
+              <div class="alloy-row">
+                <span class="alloy-id">Al 7075</span>
+                <span class="alloy-desc">Alta resistencia · Aplicaciones mineras</span>
+              </div>
+              <div class="alloy-row">
+                <span class="alloy-id">AlSi9Mg</span>
+                <span class="alloy-desc">Fundición · Carcasas y componentes de motor</span>
+              </div>
+            </div>
+            <div class="mat-apps">
+              <span>Estructuras</span><span>Carcasas</span><span>Soportes</span><span>Moldes</span>
+            </div>
+          </div>
         </div>
 
-        <div class="services-grid">
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-cogs"></i></div>
-                <h3>Mecanizado CNC</h3>
-                <p>Torneado y fresado de alta precisión para ejes, bujes y piezas complejas. Tolerancias estrictas y acabados industriales.</p>
+        <!-- MATERIAL 03 — ACERO -->
+        <!--
+          FOTO: Eje o engranaje de acero mecanizado, o pieza terminada.
+          Para añadirla: reemplaza el div.img-ph--steel con:
+          <img src="img/acero-mecanizado.jpg" alt="Ejes y engranajes en acero AISI 4140" loading="lazy" class="mat-photo">
+        -->
+        <div class="mat-card reveal" style="--d:0.24s">
+          <figure class="mat-card__img">
+            <div class="img-ph img-ph--steel" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <rect x="3" y="3" width="18" height="18" rx="1"/>
+                <line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/>
+                <line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/>
+              </svg>
+              <span>AÑADIR FOTO · ACERO</span>
             </div>
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-drafting-compass"></i></div>
-                <h3>Diseño CAD/CAM</h3>
-                <p>Digitalización de planos, modelado 3D e ingeniería inversa. Fabricamos el repuesto exacto incluso sin planos originales.</p>
+          </figure>
+          <div class="mat-card__body">
+            <div class="mat-card__head">
+              <div class="mat-icon mat-icon--steel" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="3" width="18" height="18" rx="1"/>
+                  <line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/>
+                  <line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/>
+                </svg>
+              </div>
+              <div>
+                <div class="mat-badge">ACEROS</div>
+                <h3>Aceros de Ingeniería</h3>
+              </div>
             </div>
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-tools"></i></div>
-                <h3>Mantenimiento y Recuperación</h3>
-                <p>Diagnóstico de equipos CNC, reparación de componentes mecánicos y recuperación geométrica de piezas desgastadas.</p>
+            <div class="alloy-list">
+              <div class="alloy-row">
+                <span class="alloy-id">AISI 4140</span>
+                <span class="alloy-desc">Cr-Mo · Ejes, engranajes y piezas de alta carga</span>
+              </div>
+              <div class="alloy-row">
+                <span class="alloy-id">AISI 1045</span>
+                <span class="alloy-desc">Medio carbono · Ejes de transmisión y chavetas</span>
+              </div>
+              <div class="alloy-row">
+                <span class="alloy-id">VCL</span>
+                <span class="alloy-desc">Acero de herramienta · Fabricación de machos para roscar y útiles de corte</span>
+              </div>
             </div>
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-bolt"></i></div>
-                <h3>Corte Láser e Hilo</h3>
-                <p>Corte por electroerosión (hilo) y tecnología láser para perfiles complejos, matrices y espesores de alta exigencia.</p>
+            <p class="mat-process-note">Tratamientos termoquímicos aplicados: Bonificado y Revenido para optimizar dureza y tenacidad según aplicación.</p>
+            <div class="mat-apps">
+              <span>Ejes</span><span>Pines</span><span>Machos</span><span>Herramientas</span><span>Bonificado</span>
             </div>
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-industry"></i></div>
-                <h3>Estructuras Metálicas</h3>
-                <p>Diseño, soldadura y ensamblaje de estructuras de soporte y bancadas industriales a medida.</p>
-            </div>
-            <div class="card">
-                <div class="card-icon"><i class="fas fa-microchip"></i></div>
-                <h3>Retrofit CNC y Automatización</h3>
-                <p>Repotenciación de maquinaria obsoleta integrando controladores LinuxCNC y hardware MESA. Modernizamos tu línea de producción.</p>
-            </div>
+          </div>
         </div>
-    </section>
 
-    <section id="proyectos" class="section-container" style="background-color: #1a1a1a; color: white; padding: 80px 20px;">
-        <div class="section-header">
-            <h2 style="color: #FF5500;">PROYECTOS & CASOS DE ÉXITO</h2>
-            <div class="divider" style="background-color: #FF5500; height: 3px; width: 60px; margin: 20px auto;"></div>
-            <p>Ingeniería aplicada a desafíos reales de la industria minera y energética.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section id="proceso" class="section">
+    <div class="section__inner">
+      <header class="section__head reveal">
+        <div class="section__tag">PROC_03</div>
+        <h2>FLUJO DE TRABAJO INDUSTRIAL</h2>
+        <p>Un proceso riguroso de 5 etapas garantiza la precisión en cada pieza fabricada o sistema modernizado.</p>
+      </header>
+
+      <div class="process-track">
+        <div class="process-line" aria-hidden="true"></div>
+
+        <div class="proc-step reveal" style="--d:0s">
+          <div class="proc-step__num" aria-hidden="true">01</div>
+          <div class="proc-step__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+            </svg>
+          </div>
+          <h4>Consulta Técnica</h4>
+          <p>Análisis de requerimientos y especificaciones. Aceptamos planos DWG, DXF, PDF o muestras físicas.</p>
         </div>
 
-        <div class="services-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px;">
-            <div class="card" style="border: 1px solid #333; padding: 0; overflow: hidden; background: #222;">
-                <div style="height: 200px; background: #333; display: flex; align-items: center; justify-content: center;">
-                    <i class="fas fa-microchip" style="font-size: 50px; color: #FF5500;"></i>
-                </div>
-                <div style="padding: 20px;">
-                    <h3 style="color: #fff; margin-bottom: 10px;">Retrofit Torno CNC</h3>
-                    <p style="font-size: 14px; color: #ccc;">Modernización completa de sistema de control usando LinuxCNC y tarjetas MESA. Incremento de precisión en un 40%.</p>
-                </div>
-            </div>
-
-            <div class="card" style="border: 1px solid #333; padding: 0; overflow: hidden; background: #222;">
-                <div style="height: 200px; background: #333; display: flex; align-items: center; justify-content: center;">
-                    <i class="fas fa-cog" style="font-size: 50px; color: #FF5500;"></i>
-                </div>
-                <div style="padding: 20px;">
-                    <h3 style="color: #fff; margin-bottom: 10px;">Fabricación de Engranajes</h3>
-                    <p style="font-size: 14px; color: #ccc;">Mecanizado de alta precisión para componentes de transmisión en maquinaria pesada minera.</p>
-                </div>
-            </div>
-
-            <div class="card" style="border: 1px solid #333; padding: 0; overflow: hidden; background: #222;">
-                <div style="height: 200px; background: #333; display: flex; align-items: center; justify-content: center;">
-                    <i class="fas fa-drafting-compass" style="font-size: 50px; color: #FF5500;"></i>
-                </div>
-                <div style="padding: 20px;">
-                    <h3 style="color: #fff; margin-bottom: 10px;">Ingeniería Inversa de Ejes</h3>
-                    <p style="font-size: 14px; color: #ccc;">Digitalización y fabricación de repuestos críticos para plantas de procesamiento sin planos originales.</p>
-                </div>
-            </div>
+        <div class="proc-step reveal" style="--d:0.1s">
+          <div class="proc-step__num" aria-hidden="true">02</div>
+          <div class="proc-step__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h4>Diseño CAD</h4>
+          <p>Modelado 3D y validación de geometría. Ingeniería inversa cuando no existen planos originales.</p>
         </div>
-    </section>
 
-    <section id="contacto" class="cta-section">
-        <h2>¿TIENE UN PROYECTO EN MENTE?</h2>
-        <p>Envíenos sus planos (.DWG, .DXF, .PDF) o escríbanos por WhatsApp. Ingeniería de respuesta rápida.</p>
-        <br>
-        <a href="mailto:daniel.aguedo@ereborcore.com" class="btn-primary"><i class="fas fa-envelope"></i> daniel.aguedo@ereborcore.com</a>
-        
-        <div style="margin-top: 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
-            <a href="https://wa.me/51950121401?text=Hola,%20necesito%20una%20cotización." target="_blank" rel="noopener noreferrer" class="btn-secondary" style="background-color: transparent; border: 1px solid #fff;">
-                <i class="fab fa-whatsapp"></i> +51 950 121 401
+        <div class="proc-step reveal" style="--d:0.2s">
+          <div class="proc-step__num" aria-hidden="true">03</div>
+          <div class="proc-step__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <rect x="4" y="4" width="16" height="16" rx="1"/>
+              <rect x="9" y="9" width="6" height="6"/>
+              <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>
+            </svg>
+          </div>
+          <h4>Programación CNC</h4>
+          <p>Generación de código G optimizado, selección de herramientas y rutas de mecanizado validadas.</p>
+        </div>
+
+        <div class="proc-step reveal" style="--d:0.3s">
+          <div class="proc-step__num" aria-hidden="true">04</div>
+          <div class="proc-step__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+            </svg>
+          </div>
+          <h4>Mecanizado</h4>
+          <p>Producción con control dimensional continuo en torno y fresadora CNC. Fundición cuando sea requerida.</p>
+        </div>
+
+        <div class="proc-step reveal" style="--d:0.4s">
+          <div class="proc-step__num" aria-hidden="true">05</div>
+          <div class="proc-step__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h4>Control de Calidad</h4>
+          <p>Verificación dimensional con instrumentos calibrados: micrómetros, calibradores y comparadores. Entrega documentada.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="proyectos" class="section section--alt">
+    <div class="section__inner">
+      <header class="section__head reveal">
+        <div class="section__tag">PROJ_04</div>
+        <h2>PROYECTOS REALIZADOS</h2>
+        <p>Ingeniería aplicada a desafíos reales de la industria minera y energética en el sur del Perú.</p>
+      </header>
+
+      <div class="proj-grid">
+
+        <article class="proj-card reveal" style="--d:0s">
+          <div class="proj-card__visual proj-card__visual--01">
+            <span class="proj-card__code">PROJ.001</span>
+            <div class="proj-card__icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round">
+                <rect x="4" y="4" width="16" height="16" rx="1"/>
+                <rect x="9" y="9" width="6" height="6"/>
+                <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>
+              </svg>
+            </div>
+          </div>
+          <div class="proj-card__body">
+            <div class="proj-tags"><span>LinuxCNC</span><span>MESA 5i25</span><span>Retrofit</span></div>
+            <h3>Retrofit Torno CNC</h3>
+            <p>Modernización completa del sistema de control con LinuxCNC y tarjetas MESA. Reducción de tiempos de setup y aumento de precisión documentado.</p>
+            <div class="proj-metric">
+              <span class="proj-metric__val">+40%</span>
+              <span class="proj-metric__lbl">Incremento en Precisión</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card reveal" style="--d:0.1s">
+          <div class="proj-card__visual proj-card__visual--02">
+            <span class="proj-card__code">PROJ.002</span>
+            <div class="proj-card__icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="6"/>
+                <circle cx="12" cy="12" r="2"/>
+                <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+                <line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/>
+              </svg>
+            </div>
+          </div>
+          <div class="proj-card__body">
+            <div class="proj-tags"><span>AISI 4140</span><span>CNC</span><span>Minería</span></div>
+            <h3>Fabricación de Engranajes</h3>
+            <p>Mecanizado de precisión para componentes de transmisión en maquinaria pesada. Módulo 4, tratamiento térmico y rectificado incluidos.</p>
+            <div class="proj-metric">
+              <span class="proj-metric__val">±0.02mm</span>
+              <span class="proj-metric__lbl">Tolerancia Lograda</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card reveal" style="--d:0.2s">
+          <div class="proj-card__visual proj-card__visual--03">
+            <span class="proj-card__code">PROJ.003</span>
+            <div class="proj-card__icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="proj-card__body">
+            <div class="proj-tags"><span>IT Industrial</span><span>Servidores</span><span>Infraestructura</span></div>
+            <h3>Levantamiento de Servidores Industriales</h3>
+            <p>Despliegue y configuración de infraestructura de servidores para plantas industriales. Integración de sistemas de control, red y comunicaciones en entornos de producción crítica.</p>
+            <div class="proj-metric">
+              <span class="proj-metric__val">100%</span>
+              <span class="proj-metric__lbl">Disponibilidad Garantizada</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA / CONTACT ===== -->
+  <section id="contacto" class="section cta-section">
+    <div class="section__inner">
+      <div class="cta-box reveal">
+        <div class="cta-box__deco" aria-hidden="true"></div>
+        <div class="cta-box__tag">CONTACTO DIRECTO</div>
+        <h2>¿TIENE UN PROYECTO<br>EN MENTE?</h2>
+        <p>Envíenos sus planos o descríbanos su pieza. Respondemos con ingeniería en menos de 24 horas.</p>
+
+        <div class="cta-actions">
+          <div class="cta-emails">
+            <a href="mailto:daniel.aguedo@ereborcore.com" class="btn btn--primary btn--lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              daniel.aguedo@ereborcore.com
             </a>
-            <a href="https://wa.me/51916656007?text=Hola,%20necesito%20una%20cotización." target="_blank" rel="noopener noreferrer" class="btn-secondary" style="background-color: transparent; border: 1px solid #fff;">
-                <i class="fab fa-whatsapp"></i> +51 916 656 007
+            <a href="mailto:lucio.huaman@ereborcore.com" class="btn btn--primary btn--lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              lucio.huaman@ereborcore.com
             </a>
+          </div>
+          <div class="cta-phones">
+            <a href="https://wa.me/51950121401?text=Hola,%20necesito%20una%20cotización."
+               target="_blank" rel="noopener noreferrer" class="btn btn--wa">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> +51 950 121 401
+            </a>
+            <a href="https://wa.me/51916656007?text=Hola,%20necesito%20una%20cotización."
+               target="_blank" rel="noopener noreferrer" class="btn btn--wa">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> +51 916 656 007
+            </a>
+          </div>
         </div>
-    </section>
 
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2026 EREBOR CORE. Arequipa, Perú.</p>
-            <p>Ingeniería Metalmecánica, CNC & Retrofit.</p>
+        <div class="file-formats" aria-label="Formatos de archivo aceptados">
+          <span class="file-badge">.DWG</span>
+          <span class="file-badge">.DXF</span>
+          <span class="file-badge">.PDF</span>
+          <span class="file-badge">.STEP</span>
+          <span class="file-badge">.STL</span>
+          <span class="file-note">Formatos aceptados</span>
         </div>
-    </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <div class="logo logo--sm">EREBOR <span class="logo__accent">CORE</span></div>
+        <p>Ingeniería Metalmecánica, CNC & Retrofit.<br>Arequipa, Perú.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Pie de página">
+        <a href="#servicios">Capacidades</a>
+        <a href="#materiales">Materiales</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="footer__contact">
+        <a href="mailto:daniel.aguedo@ereborcore.com">daniel.aguedo@ereborcore.com</a>
+        <a href="mailto:lucio.huaman@ereborcore.com">lucio.huaman@ereborcore.com</a>
+        <a href="https://wa.me/51950121401" target="_blank" rel="noopener noreferrer">+51 950 121 401</a>
+        <a href="https://wa.me/51916656007" target="_blank" rel="noopener noreferrer">+51 916 656 007</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 EREBOR CORE &nbsp;·&nbsp; Arequipa, Perú</p>
+      <p>Mecanizado CNC &middot; Fundición &middot; Retrofit Industrial</p>
+    </div>
+  </footer>
+
+  <!-- ===== STICKY WHATSAPP BUTTON (mobile only) ===== -->
+  <a href="https://wa.me/51950121401?text=Hola%20Erebor%20Core,%20vengo%20de%20la%20web%20y%20deseo%20cotizar%20un%20proyecto."
+     target="_blank" rel="noopener noreferrer"
+     class="wa-float"
+     aria-label="Cotizar por WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    <span>Cotizar</span>
+  </a>
+
+  <script>
+  /* ───────────── SCROLL PROGRESS ───────────── */
+  (function () {
+    const fill = document.getElementById('scrollFill');
+    function update() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      fill.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
+    }
+    window.addEventListener('scroll', update, { passive: true });
+  })();
+
+  /* ───────────── NAVBAR SCROLL EFFECT ───────────── */
+  (function () {
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('navbar--scrolled', window.scrollY > 60);
+    }, { passive: true });
+  })();
+
+  /* ───────────── REVEAL ON SCROLL ───────────── */
+  (function () {
+    const io = new IntersectionObserver(
+      entries => entries.forEach(e => e.isIntersecting && e.target.classList.add('is-visible')),
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /* Hero reveals are above the fold — trigger immediately with stagger */
+    document.querySelectorAll('.hero .reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('is-visible'), 200 + i * 160);
+    });
+  })();
+
+  /* ───────────── COUNTER ANIMATION ───────────── */
+  (function () {
+    function ease(t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; }
+
+    function run(el) {
+      const target = +el.dataset.target;
+      const suffix = el.dataset.suffix || '';
+      const prefix = el.dataset.prefix || '';
+      const dur = 1600;
+      const t0 = performance.now();
+      (function tick(now) {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = prefix + Math.floor(ease(p) * target) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    }
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting && e.target.dataset.target) {
+          run(e.target);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat__num[data-target]').forEach(el => io.observe(el));
+  })();
+
+  /* ───────────── MOBILE MENU ───────────── */
+  (function () {
+    const ham = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+
+    function toggle(open) {
+      ham.classList.toggle('is-active', open);
+      ham.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('is-open', open);
+      menu.setAttribute('aria-hidden', String(!open));
+      document.body.classList.toggle('no-scroll', open);
+    }
+
+    ham.addEventListener('click', () => toggle(!menu.classList.contains('is-open')));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  })();
+  </script>
 
 </body>
 </html>
