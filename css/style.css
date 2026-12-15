@@ -495,6 +495,8 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
 
 /* Palabras clave (mecanizado, fundición, retrofit): pasan del gris al bronce una tras otra, sin subrayado */
 .kw {
+  display: inline-block;
+  transform: skewX(-7deg); /* inclinación leve: la fuente no trae cursiva propia */
   color: var(--text-1);
   font-weight: 600;
   white-space: nowrap;
