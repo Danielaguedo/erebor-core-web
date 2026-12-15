@@ -1,14 +1,12 @@
 /* Sección "En el taller".
    - Cada video carga sus fuentes (webm y mp4) solo cuando se acerca a la pantalla.
    - Se reproduce mientras se ve al menos un 40 % y se pausa al salir.
-   - La doble vista usa la versión vertical (data-vertical) en pantallas de hasta 768 px,
-     y sus pestañas cambian entre el molde de adoquines y el troquel.
+   - Las pestañas de la doble vista cambian entre el molde de adoquines y el troquel.
    - Con "reducir movimiento" solo se muestran los pósters. */
 (function () {
   const seccion = document.getElementById('taller');
   if (!seccion) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const small = window.matchMedia('(max-width: 768px)').matches;
   const videos = Array.from(seccion.querySelectorAll('.taller-video'));
 
   function fuente(v, src, type) {
@@ -20,17 +18,12 @@
 
   function cargar(v) {
     if (v.dataset.cargado) return;
-    const base = (small && v.dataset.vertical) ? v.dataset.vertical : v.dataset.src;
+    const base = v.dataset.src;
     fuente(v, base + '.webm', 'video/webm');
     fuente(v, base + '.mp4', 'video/mp4');
     v.dataset.cargado = '1';
     v.muted = true;
     v.load();
-  }
-
-  // Pósters verticales de la doble vista en celular
-  if (small) {
-    videos.forEach(function (v) { if (v.dataset.posterV) v.poster = v.dataset.posterV; });
   }
 
   function activo(v) {
