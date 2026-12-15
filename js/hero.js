@@ -8,7 +8,6 @@
   const vids = Array.from(media.querySelectorAll('.hero__video'));
   const btns = Array.from(document.querySelectorAll('.hero__dot'));
   const etiqueta = document.querySelector('.hero__reel-label');
-  const code = etiqueta && etiqueta.querySelector('.hero__reel-code');
   const name = etiqueta && etiqueta.querySelector('.hero__reel-name');
   if (!vids.length) return;
 
@@ -62,10 +61,9 @@
     if (btns[actual]) {
       btns[actual].classList.add('is-active');
       btns[actual].setAttribute('aria-pressed', 'true');
-      if (code && name) {
+      if (name) {
         etiqueta.classList.remove('is-in');
         void etiqueta.offsetWidth; // reinicia la animación del nombre
-        code.textContent = btns[actual].dataset.code;
         name.textContent = btns[actual].dataset.name;
         etiqueta.classList.add('is-in');
       }

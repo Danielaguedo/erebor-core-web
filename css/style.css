@@ -10,10 +10,8 @@
   --orange-10:   rgba(255, 102, 0, 0.10);
   --orange-20:   rgba(255, 102, 0, 0.20);
   --orange-40:   rgba(255, 102, 0, 0.40);
-  /* Segundo color: acero/cian, solo para resaltar palabras clave */
-  --steel:       #3ec6e0;
-  --steel-20:    rgba(62, 198, 224, 0.20);
-  --steel-glow:  0 0 18px rgba(62, 198, 224, 0.35);
+  /* Segundo color: bronce, solo para las palabras clave (mecanizado, fundición, retrofit) */
+  --bronze:      #c9975b;
   --orange-glow: 0 0 24px rgba(255, 102, 0, 0.22), 0 0 48px rgba(255, 102, 0, 0.08);
 
   --bg-0:   #080808;
@@ -157,8 +155,8 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   font-size: 0.875rem;
 }
 .btn--wa:hover {
-  border-color: #25d366;
-  color: #25d366;
+  border-color: var(--orange);
+  color: var(--orange);
   transform: translateY(-2px);
 }
 
@@ -396,7 +394,6 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   text-transform: uppercase;
   color: var(--text-1);
 }
-.hero__reel-code { color: var(--orange); }
 .hero__reel-label.is-in .hero__reel-name { animation: reel-in 0.5s var(--ease-out); }
 @keyframes reel-in {
   from { opacity: 0; transform: translateY(6px); }
@@ -496,33 +493,17 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   flex-wrap: wrap;
 }
 
-/* Palabras clave (mecanizado, fundición, retrofit): pasan al segundo color y se subrayan una tras otra */
+/* Palabras clave (mecanizado, fundición, retrofit): pasan del gris al bronce una tras otra, sin subrayado */
 .kw {
-  position: relative;
   color: var(--text-1);
   font-weight: 600;
   white-space: nowrap;
-  transition: color 0.6s var(--ease), text-shadow 0.6s var(--ease);
+  transition: color 0.9s var(--ease);
 }
-.kw::after {
-  content: '';
-  position: absolute;
-  left: 0; right: 0; bottom: -2px;
-  height: 2px;
-  background: var(--steel);
-  box-shadow: var(--steel-glow);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.7s var(--ease-out);
-}
-.hero__sub.is-visible .kw { color: var(--steel); }
-.hero__sub.is-visible .kw::after { transform: scaleX(1); }
-.hero__sub.is-visible .kw:nth-of-type(1),
-.hero__sub.is-visible .kw:nth-of-type(1)::after { transition-delay: 0.5s; }
-.hero__sub.is-visible .kw:nth-of-type(2),
-.hero__sub.is-visible .kw:nth-of-type(2)::after { transition-delay: 0.85s; }
-.hero__sub.is-visible .kw:nth-of-type(3),
-.hero__sub.is-visible .kw:nth-of-type(3)::after { transition-delay: 1.2s; }
+.hero__sub.is-visible .kw { color: var(--bronze); }
+.hero__sub.is-visible .kw:nth-of-type(1) { transition-delay: 0.5s; }
+.hero__sub.is-visible .kw:nth-of-type(2) { transition-delay: 0.8s; }
+.hero__sub.is-visible .kw:nth-of-type(3) { transition-delay: 1.1s; }
 
 /* Brillo que recorre "PRECISIÓN" cada pocos segundos */
 .title-stroke {
@@ -539,7 +520,7 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
 }
 @media (prefers-reduced-motion: reduce) {
   .title-stroke { animation: none; }
-  .kw, .kw::after { transition: none; }
+  .kw { transition: none; }
 }
 
 /* Scroll indicator */
@@ -1422,41 +1403,37 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
 }
 
 /* ── 18. STICKY WHATSAPP FLOAT BUTTON (mobile only) ── */
+/* Botón flotante de WhatsApp (solo celular): círculo naranja de la marca con el logo en blanco */
 .wa-float {
   display: none; /* hidden on desktop */
   position: fixed;
-  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  right: 18px;
   z-index: 900;
+  width: 52px;
+  height: 52px;
   align-items: center;
-  gap: 0.5rem;
-  background: #25d366;
+  justify-content: center;
+  background: var(--orange);
   color: #fff;
-  font-family: var(--f-head);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.75rem 1.35rem;
-  border-radius: 50px;
-  box-shadow: 0 4px 20px rgba(37,211,102,0.35);
-  transition: background var(--t), box-shadow var(--t), transform var(--t);
+  border-radius: 50%;
+  box-shadow: 0 4px 18px rgba(255,102,0,0.30);
+  transition: background var(--t), transform var(--t);
   text-decoration: none;
-  white-space: nowrap;
-  animation: wa-pulse 2.8s ease-in-out infinite;
+  animation: wa-pulse 3s ease-in-out infinite;
 }
-.wa-float i { font-size: 1.15rem; }
+.wa-float span { display: none; }
+.wa-float i { font-size: 1.5rem; }
 .wa-float:hover {
-  background: #1ebe5d;
-  box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+  background: #e85c00;
   transform: translateY(-2px);
   animation: none;
 }
-.wa-float:active { transform: scale(0.97); }
+.wa-float:active { transform: scale(0.96); }
 
 @keyframes wa-pulse {
-  0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.35); }
-  50%       { box-shadow: 0 4px 32px rgba(37,211,102,0.60), 0 0 0 6px rgba(37,211,102,0.10); }
+  0%, 100% { box-shadow: 0 4px 18px rgba(255,102,0,0.30), 0 0 0 0 rgba(255,102,0,0); }
+  50%       { box-shadow: 0 4px 18px rgba(255,102,0,0.30), 0 0 0 7px rgba(255,102,0,0.12); }
 }
 
 /* Escritorio: texto a la izquierda y la animación en un recuadro a la derecha, con bordes fundidos */
@@ -1640,7 +1617,4 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   .btn--lg    { font-size: 0.8rem; padding: 0.9rem 1.5rem; }
 
   /* Compact WA float on very small screens */
-  .wa-float span { display: none; }
-  .wa-float      { padding: 0.85rem 1rem; border-radius: 50%; }
-  .wa-float i    { font-size: 1.4rem; }
 }
