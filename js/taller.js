@@ -1,4 +1,4 @@
-/* Sección "En el taller".
+/* Sección "Puesta en marcha" (id taller) y grilla de diseños de Proyectos.
    - Cada video carga sus fuentes (webm y mp4) solo cuando se acerca a la pantalla.
    - Se reproduce mientras se ve al menos un 40 % y se pausa al salir.
    - Las pestañas de la doble vista cambian entre el molde de adoquines y el troquel.
@@ -7,7 +7,8 @@
   const seccion = document.getElementById('taller');
   if (!seccion) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const videos = Array.from(seccion.querySelectorAll('.taller-video'));
+  // También los videos de la grilla de diseños en Proyectos
+  const videos = Array.from(document.querySelectorAll('.taller-video'));
 
   function fuente(v, src, type) {
     const s = document.createElement('source');
