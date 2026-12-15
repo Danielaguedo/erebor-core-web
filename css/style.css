@@ -1895,14 +1895,14 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   .taller-tile__title { font-size: 0.8rem; }
 }
 
-/* ── CAPACIDADES (tarjetas compactas, 4 por fila, la última fila centrada) ── */
+/* ── CAPACIDADES (5 tarjetas compactas: una fila en PC, 3 + 2 centradas en tablet) ── */
 .svc2-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.1rem;
 }
-.svc2 { flex: 0 1 calc(25% - 0.85rem); min-width: 230px; display: flex; flex-direction: column; }
+.svc2 { flex: 0 1 calc(20% - 0.9rem); min-width: 200px; display: flex; flex-direction: column; }
 .svc2 .dis-card__media img,
 .svc2 .dis-card__media--icon { aspect-ratio: 4 / 3; }
 .svc2 .dis-card__media--icon svg { width: 56px; height: 56px; }
@@ -1930,7 +1930,7 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   transition: color var(--t);
 }
 .svc2__link:hover { color: var(--text-0); }
-@media (max-width: 1100px) { .svc2 { flex-basis: calc(33.333% - 0.75rem); } }
+@media (max-width: 1199px) { .svc2 { flex-basis: calc(33.333% - 0.75rem); } }
 @media (max-width: 768px)  { .svc2 { flex-basis: calc(50% - 0.55rem); min-width: 0; } }
 /* Celular: tarjeta horizontal compacta (imagen cuadrada a la izquierda, texto a la derecha) */
 @media (max-width: 520px) {
