@@ -1218,6 +1218,14 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   margin: 0 0 1.25rem;
 }
 .mat-steps figure { margin: 0; }
+/* Al pasar el mouse: "recién fundido" se acerca y "mecanizado" se aleja (empieza ampliada) */
+.mat-steps picture { display: block; overflow: hidden; border: 1px solid var(--border-2); }
+.mat-steps picture img { border: 0; transition: transform 0.6s var(--ease); }
+.mat-steps figure:first-child img { transform: scale(1); }
+.mat-steps figure:first-child:hover img { transform: scale(1.1); }
+.mat-steps figure:last-child img { transform: scale(1.12); }
+.mat-steps figure:last-child:hover img { transform: scale(1); }
+@media (prefers-reduced-motion: reduce) { .mat-steps picture img { transition: none; } }
 .mat-steps img {
   display: block;
   width: 100%;
