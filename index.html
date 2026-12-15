@@ -42,6 +42,7 @@
         <li><a href="#servicios">Capacidades</a></li>
         <li><a href="#materiales">Materiales</a></li>
         <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#taller">Taller</a></li>
         <li><a href="#proyectos">Proyectos</a></li>
         <li>
           <a href="https://wa.me/51950121401?text=Hola,%20vengo%20de%20la%20web%20y%20deseo%20una%20cotización."
@@ -63,6 +64,7 @@
       <li><a href="#servicios" class="mobile-link">Capacidades</a></li>
       <li><a href="#materiales" class="mobile-link">Materiales</a></li>
       <li><a href="#proceso" class="mobile-link">Proceso</a></li>
+      <li><a href="#taller" class="mobile-link">Taller</a></li>
       <li><a href="#proyectos" class="mobile-link">Proyectos</a></li>
       <li><a href="#contacto" class="mobile-link">Contacto</a></li>
       <li>
@@ -667,11 +669,92 @@
     </div>
   </section>
 
+  <!-- ===== EN EL TALLER: videos reales grabados en el taller =====
+       js/taller.js carga cada video solo cuando se acerca a la pantalla, lo reproduce mientras se ve
+       y lo pausa al salir. La doble vista usa la versión vertical (-v) en pantallas de hasta 768 px.
+       Colada: tramo sin personas (colada_01, 0:11-0:21). -->
+  <section id="taller" class="section">
+    <div class="section__inner">
+      <header class="section__head reveal">
+        <div class="section__tag">TALL_04</div>
+        <h2>EN EL TALLER</h2>
+        <p>Lo que diseñamos en 3D lo fabricamos aquí: fundición, torno, fresado y prensa, grabado en nuestro taller de Arequipa.</p>
+      </header>
+
+      <!-- Del diseño a la máquina: animación del diseño junto al video real -->
+      <div class="doble reveal">
+        <div class="doble__tabs" role="tablist" aria-label="Diseño 3D y taller">
+          <button class="doble__tab is-active" type="button" role="tab" aria-selected="true" aria-controls="doble-adoquines">Molde de 12 adoquines</button>
+          <button class="doble__tab" type="button" role="tab" aria-selected="false" aria-controls="doble-troquel">Troquel de pieza en T</button>
+        </div>
+        <div class="doble__frame">
+          <video id="doble-adoquines" class="doble__video taller-video is-active" data-src="video/doble-adoquines" data-vertical="video/doble-adoquines-v"
+                 poster="img/doble-adoquines-poster.jpg" data-poster-v="img/doble-adoquines-v-poster.jpg"
+                 muted loop playsinline preload="none" role="tabpanel" aria-label="Molde de adoquines: diseño 3D y en el taller"></video>
+          <video id="doble-troquel" class="doble__video taller-video" data-src="video/doble-troquel" data-vertical="video/doble-troquel-v"
+                 poster="img/doble-troquel-poster.jpg" data-poster-v="img/doble-troquel-v-poster.jpg"
+                 muted loop playsinline preload="none" role="tabpanel" aria-label="Troquel de pieza en T: diseño 3D y en la prensa"></video>
+        </div>
+      </div>
+
+      <div class="taller-grid">
+        <figure class="taller-tile reveal" style="--d:0s">
+          <video class="taller-video" data-src="video/taller-crisol" poster="img/taller-crisol-poster.jpg"
+                 muted loop playsinline preload="none" aria-label="Bronce al rojo en el horno de inducción"></video>
+          <figcaption>
+            <span class="taller-tile__tag">Fundición</span>
+            <span class="taller-tile__title">Bronce al rojo en el horno de inducción</span>
+          </figcaption>
+        </figure>
+        <figure class="taller-tile reveal" style="--d:0.08s">
+          <video class="taller-video" data-src="video/taller-colada" poster="img/taller-colada-poster.jpg"
+                 muted loop playsinline preload="none" aria-label="Colada del bronce en el molde"></video>
+          <figcaption>
+            <span class="taller-tile__tag">Fundición</span>
+            <span class="taller-tile__title">Colada del bronce en el molde</span>
+          </figcaption>
+        </figure>
+        <figure class="taller-tile reveal" style="--d:0.16s">
+          <video class="taller-video" data-src="video/taller-torno-buje" poster="img/taller-torno-buje-poster.jpg"
+                 muted loop playsinline preload="none" aria-label="Buje de bronce al aluminio"></video>
+          <figcaption>
+            <span class="taller-tile__tag">Torno</span>
+            <span class="taller-tile__title">Buje de bronce al aluminio</span>
+          </figcaption>
+        </figure>
+        <figure class="taller-tile reveal taller-tile--land" style="--d:0s">
+          <video class="taller-video" data-src="video/taller-fresado-macho" poster="img/taller-fresado-macho-poster.jpg"
+                 muted loop playsinline preload="none" aria-label="Ranuras de un macho de roscar"></video>
+          <figcaption>
+            <span class="taller-tile__tag">Fresado</span>
+            <span class="taller-tile__title">Ranuras de un macho de roscar</span>
+          </figcaption>
+        </figure>
+        <figure class="taller-tile reveal" style="--d:0.08s">
+          <video class="taller-video" data-src="video/taller-troquel" poster="img/taller-troquel-poster.jpg"
+                 muted loop playsinline preload="none" aria-label="Troquel de pieza en T trabajando"></video>
+          <figcaption>
+            <span class="taller-tile__tag">Prensa</span>
+            <span class="taller-tile__title">Troquel de pieza en T trabajando</span>
+          </figcaption>
+        </figure>
+        <figure class="taller-tile reveal" style="--d:0.16s">
+          <video class="taller-video" data-src="video/taller-adoquines" poster="img/taller-adoquines-poster.jpg"
+                 muted loop playsinline preload="none" aria-label="Molde de adoquines en producción"></video>
+          <figcaption>
+            <span class="taller-tile__tag">Producción</span>
+            <span class="taller-tile__title">Molde de adoquines en producción</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== PROJECTS ===== -->
   <section id="proyectos" class="section section--alt">
     <div class="section__inner">
       <header class="section__head reveal">
-        <div class="section__tag">PROJ_04</div>
+        <div class="section__tag">PROJ_05</div>
         <h2>PROYECTOS REALIZADOS</h2>
         <p>Ingeniería aplicada a desafíos reales de la industria minera y energética en el sur del Perú.</p>
       </header>
@@ -810,6 +893,7 @@
         <a href="#servicios">Capacidades</a>
         <a href="#materiales">Materiales</a>
         <a href="#proceso">Proceso</a>
+        <a href="#taller">Taller</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -916,6 +1000,7 @@
   </script>
   <script src="js/hero.js" defer></script>
   <script src="js/materiales.js" defer></script>
+  <script src="js/taller.js" defer></script>
 
 </body>
 </html>
