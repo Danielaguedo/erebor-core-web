@@ -92,8 +92,15 @@
   └──────────────────────────────────────────────────────────────┘
   -->
   <section class="hero" id="hero">
+    <!-- Pasarela: animaciones de diseños del taller. js/hero.js elige webm/mp4 (escritorio) o -720.mp4 (celular)
+         y pasa al siguiente video cuando termina. Para agregar uno: un <video> aquí y un botón en .hero__reel. -->
     <div class="hero__media" aria-hidden="true">
-      <!-- Foto o video del taller irán aquí -->
+      <video class="hero__video is-active" data-src="video/prensa-losetas" poster="img/prensa-losetas-poster.jpg"
+             style="--pos: 68% 50%" muted playsinline preload="none"></video>
+      <video class="hero__video" data-src="video/molde-adoquines" poster="img/molde-adoquines-poster.jpg"
+             muted playsinline preload="none"></video>
+      <video class="hero__video" data-src="video/molde-paleta" poster="img/molde-paleta-poster.jpg"
+             style="--pos: 72% 50%" muted playsinline preload="none"></video>
     </div>
     <div class="hero__overlay" aria-hidden="true"></div>
 
@@ -125,6 +132,24 @@
           </svg>
         </a>
       </div>
+    </div>
+
+    <div class="hero__reel" role="group" aria-label="Animaciones de diseños del taller">
+      <button class="hero__reel-btn is-active" type="button" aria-pressed="true">
+        <span class="hero__reel-code">SIM.01</span>
+        <span class="hero__reel-name">Prensa de losetas 200 t</span>
+        <span class="hero__reel-bar" aria-hidden="true"><i></i></span>
+      </button>
+      <button class="hero__reel-btn" type="button" aria-pressed="false">
+        <span class="hero__reel-code">SIM.02</span>
+        <span class="hero__reel-name">Molde de 12 adoquines</span>
+        <span class="hero__reel-bar" aria-hidden="true"><i></i></span>
+      </button>
+      <button class="hero__reel-btn" type="button" aria-pressed="false">
+        <span class="hero__reel-code">SIM.03</span>
+        <span class="hero__reel-name">Molde de paletas</span>
+        <span class="hero__reel-bar" aria-hidden="true"><i></i></span>
+      </button>
     </div>
 
     <div class="hero__scroll" aria-hidden="true">
@@ -873,6 +898,7 @@
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
   })();
   </script>
+  <script src="js/hero.js" defer></script>
 
 </body>
 </html>
