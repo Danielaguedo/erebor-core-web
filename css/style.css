@@ -188,7 +188,7 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
 
 .logo {
   font-family: var(--f-head);
-  font-size: 1.35rem;
+  font-size: 1.7rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -497,6 +497,22 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   gap: 1rem;
   flex-wrap: wrap;
 }
+
+/* Llamada a enviar plano o foto por WhatsApp, bajo los botones */
+.hero__note {
+  max-width: 520px;
+  margin: 1.5rem auto 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.hero__note i { color: var(--orange); margin-right: 0.4rem; }
+.hero__note a {
+  color: var(--text-0);
+  border-bottom: 1px solid var(--orange);
+  transition: color var(--t);
+}
+.hero__note a:hover { color: var(--orange); }
 
 /* Scroll indicator */
 .hero__scroll {
@@ -1415,11 +1431,16 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   50%       { box-shadow: 0 4px 32px rgba(37,211,102,0.60), 0 0 0 6px rgba(37,211,102,0.10); }
 }
 
-/* Escritorio: texto a la izquierda y animación a la derecha, fundida hacia el texto */
+/* Escritorio: texto a la izquierda y la animación en un recuadro a la derecha, con bordes fundidos */
 @media (min-width: 1200px) {
-  .hero { justify-content: flex-start; text-align: left; }
+  .hero {
+    justify-content: flex-start;
+    text-align: left;
+    height: min(100svh, 860px);
+    min-height: 660px;
+  }
   .hero__content {
-    max-width: 620px;
+    max-width: 600px;
     margin-left: max(5%, calc((100% - var(--max-w)) / 2));
     padding-left: 0;
     padding-right: 0;
@@ -1427,19 +1448,23 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   .hero__eyebrow,
   .hero__actions { justify-content: flex-start; }
   .hero__eyebrow .eyebrow-line:last-child { display: none; }
-  .hero__sub { margin-left: 0; }
+  .hero__sub  { margin-left: 0; }
+  .hero__note { margin-left: 0; }
   .hero__video {
-    left: 36%;
-    width: 64%;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 26%);
-            mask-image: linear-gradient(to right, transparent 0%, #000 26%);
+    inset: auto;
+    top: calc(50% + var(--nav-h) / 2 - 24px);
+    right: 3%;
+    width: min(48vw, 920px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    transform: translateY(-50%);
+    -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+            mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
   }
   .hero__overlay {
-    background:
-      linear-gradient(to right, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.55) 38%, rgba(8,8,8,0) 62%),
-      linear-gradient(to bottom, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0) 22%, rgba(8,8,8,0) 72%, rgba(8,8,8,0.8) 100%);
+    background: linear-gradient(to right, rgba(8,8,8,0.6) 0%, rgba(8,8,8,0.2) 40%, rgba(8,8,8,0) 55%);
   }
-  .hero__reel { left: max(5%, calc((100% - var(--max-w)) / 2)); }
+  .hero__reel { left: max(5%, calc((100% - var(--max-w)) / 2)); bottom: 28px; }
 }
 
 /* ── 19. RESPONSIVE ── */
@@ -1480,7 +1505,14 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   .hero__reel    { left: 5%; right: 5%; top: calc(var(--nav-h) + var(--band) + 0.75rem); bottom: auto; justify-content: center; }
 }
 @media (max-width: 768px) {
+  .logo          { font-size: 1.35rem; letter-spacing: 0.1em; }
+  .hero          { min-height: 0; padding-bottom: 3rem; }
   .hero__reel    { gap: 0.75rem; }
+  .hero__content { padding-top: calc(var(--nav-h) + var(--band) + 3.75rem); }
+  .hero__eyebrow { margin-bottom: 1rem; }
+  .hero__title   { margin-bottom: 1.1rem; }
+  .hero__sub     { margin-bottom: 1.5rem; }
+  .hero__note    { font-size: 0.8rem; margin-top: 1.1rem; }
   .hero__reel-btn { flex: 1; width: auto; min-width: 0; font-size: 0.6rem; letter-spacing: 0.1em; }
 }
 
