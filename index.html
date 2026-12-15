@@ -415,22 +415,15 @@
 
       <div class="mat-grid">
 
-        <!-- MATERIAL 01 — BRONCE -->
-        <!--
-          FOTO: Pieza fundida en bronce — cojinete, buje o engranaje.
-          Para añadirla: reemplaza el div.img-ph--bronze con:
-          <img src="img/bronce-fundicion.jpg" alt="Fundición de bronce — Aleaciones CuSn" loading="lazy" class="mat-photo">
-        -->
-        <div class="mat-card reveal" style="--d:0s">
+        <!-- MATERIAL 01 — BRONCE (destacado: lo fundimos en el taller; el bronce al aluminio es aleación propia).
+             No se sabe qué bronce es cada pieza de las fotos: los textos de las fotos solo dicen "bronce". -->
+        <div class="mat-card mat-card--featured reveal" style="--d:0s">
           <figure class="mat-card__img">
-            <div class="img-ph img-ph--bronze" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-                <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>
-                <line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/>
-                <line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/>
-              </svg>
-              <span>AÑADIR FOTO · BRONCE</span>
-            </div>
+            <picture>
+              <source srcset="img/material-bronce-bujes.webp" type="image/webp">
+              <img src="img/material-bronce-bujes.jpg" alt="Bujes de bronce torneados en el taller de Erebor Core"
+                   loading="lazy" class="mat-photo" width="1200" height="675">
+            </picture>
           </figure>
           <div class="mat-card__body">
             <div class="mat-card__head">
@@ -442,45 +435,57 @@
                 </svg>
               </div>
               <div>
-                <div class="mat-badge">FUNDICIÓN</div>
-                <h3>Aleaciones de Bronce</h3>
+                <div class="mat-badge">FUNDICIÓN PROPIA</div>
+                <h3>Bronces fundidos en el taller</h3>
               </div>
             </div>
+            <p class="mat-lead">Fundimos tres bronces en nuestro horno de inducción y mecanizamos la pieza hasta su medida final.</p>
             <div class="alloy-list">
-              <div class="alloy-row">
-                <span class="alloy-id">SAE 954</span>
-                <span class="alloy-desc">Bronce al Aluminio · Alta dureza y resistencia al desgaste</span>
+              <div class="alloy-row alloy-row--own">
+                <span class="alloy-id">CuAl</span>
+                <span class="alloy-desc"><strong>Bronce al aluminio</strong> · SAE 954 · Alta dureza y resistencia al desgaste
+                  <em class="alloy-tag">Aleación propia: la preparamos nosotros</em></span>
               </div>
               <div class="alloy-row">
-                <span class="alloy-id">SAE 64</span>
-                <span class="alloy-desc">Bronce Fosforoso · Cojinetes, bujes y engranajes de precisión</span>
+                <span class="alloy-id">CuSnP</span>
+                <span class="alloy-desc"><strong>Bronce fosforado</strong> · SAE 64 · Cojinetes, bujes y engranajes de precisión</span>
               </div>
               <div class="alloy-row">
-                <span class="alloy-id">Al S.1000</span>
-                <span class="alloy-desc">Aluminio Serie 1000 y Serie 4000 · Uso estructural e industrial</span>
+                <span class="alloy-id">CuSnPb</span>
+                <span class="alloy-desc"><strong>Bronce con plomo</strong> · Bujes y cojinetes de deslizamiento</span>
               </div>
+            </div>
+            <div class="mat-steps" aria-label="De la colada al torno">
+              <figure>
+                <picture>
+                  <source srcset="img/bronce-anillo-bruto.webp" type="image/webp">
+                  <img src="img/bronce-anillo-bruto.jpg" alt="Anillo de bronce recién fundido, en bruto" loading="lazy" width="1200" height="675">
+                </picture>
+                <figcaption>Recién fundido</figcaption>
+              </figure>
+              <span class="mat-steps__arrow" aria-hidden="true">→</span>
+              <figure>
+                <picture>
+                  <source srcset="img/bronce-anillo-mecanizado.webp" type="image/webp">
+                  <img src="img/bronce-anillo-mecanizado.jpg" alt="El mismo tipo de anillo de bronce, mecanizado en el torno" loading="lazy" width="541" height="1200">
+                </picture>
+                <figcaption>Mecanizado</figcaption>
+              </figure>
             </div>
             <div class="mat-apps">
-              <span>Bujes</span><span>Cojinetes</span><span>Engranajes</span><span>Tuercas</span>
+              <span>Bujes</span><span>Cojinetes</span><span>Engranajes</span><span>Tuercas</span><span>Anillos</span>
             </div>
           </div>
         </div>
 
-        <!-- MATERIAL 02 — ALUMINIO -->
-        <!--
-          FOTO: Componente mecanizado en aluminio, viruta de aluminio, o estructura.
-          Para añadirla: reemplaza el div.img-ph--alum con:
-          <img src="img/aluminio-mecanizado.jpg" alt="Mecanizado de aleaciones de aluminio" loading="lazy" class="mat-photo">
-        -->
+        <!-- MATERIAL 02 — ALUMINIO (foto: ventilador de aspas fundidas en el taller, encargo de un cliente) -->
         <div class="mat-card reveal" style="--d:0.12s">
           <figure class="mat-card__img">
-            <div class="img-ph img-ph--alum" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/>
-                <polygon points="12 8 17 11 17 17 12 20 7 17 7 11"/>
-              </svg>
-              <span>AÑADIR FOTO · ALUMINIO</span>
-            </div>
+            <picture>
+              <source srcset="img/material-aluminio-ventilador.webp" type="image/webp">
+              <img src="img/material-aluminio-ventilador.jpg" alt="Ventilador con aspas de aluminio fundidas en el taller"
+                   loading="lazy" class="mat-photo" width="992" height="721">
+            </picture>
           </figure>
           <div class="mat-card__body">
             <div class="mat-card__head">
@@ -491,10 +496,11 @@
                 </svg>
               </div>
               <div>
-                <div class="mat-badge">MECANIZADO</div>
+                <div class="mat-badge">FUNDICIÓN · MECANIZADO</div>
                 <h3>Aleaciones de Aluminio</h3>
               </div>
             </div>
+            <p class="mat-lead">También fundimos aluminio: las aspas de este ventilador salieron de nuestros moldes de arena.</p>
             <div class="alloy-list">
               <div class="alloy-row">
                 <span class="alloy-id">Al 6061</span>
@@ -508,6 +514,10 @@
                 <span class="alloy-id">AlSi9Mg</span>
                 <span class="alloy-desc">Fundición · Carcasas y componentes de motor</span>
               </div>
+              <div class="alloy-row">
+                <span class="alloy-id">Al S.1000</span>
+                <span class="alloy-desc">Aluminio Serie 1000 y Serie 4000 · Uso estructural e industrial</span>
+              </div>
             </div>
             <div class="mat-apps">
               <span>Estructuras</span><span>Carcasas</span><span>Soportes</span><span>Moldes</span>
@@ -516,21 +526,13 @@
         </div>
 
         <!-- MATERIAL 03 — ACERO -->
-        <!--
-          FOTO: Eje o engranaje de acero mecanizado, o pieza terminada.
-          Para añadirla: reemplaza el div.img-ph--steel con:
-          <img src="img/acero-mecanizado.jpg" alt="Ejes y engranajes en acero AISI 4140" loading="lazy" class="mat-photo">
-        -->
         <div class="mat-card reveal" style="--d:0.24s">
           <figure class="mat-card__img">
-            <div class="img-ph img-ph--steel" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-                <rect x="3" y="3" width="18" height="18" rx="1"/>
-                <line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/>
-                <line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/>
-              </svg>
-              <span>AÑADIR FOTO · ACERO</span>
-            </div>
+            <picture>
+              <source srcset="img/material-acero-pasadores.webp" type="image/webp">
+              <img src="img/material-acero-pasadores.jpg" alt="Lote de pasadores de acero mecanizados en el taller"
+                   loading="lazy" class="mat-photo" width="803" height="1200">
+            </picture>
           </figure>
           <div class="mat-card__body">
             <div class="mat-card__head">
