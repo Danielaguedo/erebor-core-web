@@ -614,17 +614,29 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   color: var(--text-2);
   line-height: 1.4;
 }
+/* Sectores atendidos: la columna más ancha, con los sectores como etiquetas visibles */
+.stat--sectors { flex: 2; }
 .stat__sectors {
-  display: block;
-  font-family: var(--f-data);
-  font-size: 0.56rem;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-  color: var(--text-3);
-  line-height: 1.55;
-  margin-top: 0.3rem;
-  text-transform: uppercase;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  max-width: 380px;
+  margin-top: 0.6rem;
 }
+.stat__sectors span {
+  font-family: var(--f-data);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-0);
+  background: rgba(255, 102, 0, 0.08);
+  border: 1px solid var(--orange-40);
+  padding: 0.25rem 0.6rem;
+  transition: background var(--t), border-color var(--t);
+}
+.stat__sectors span:hover { background: rgba(255, 102, 0, 0.18); border-color: var(--orange); }
 
 /* ── 11. SECTIONS (generic) ── */
 .section {
@@ -1555,19 +1567,24 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
 }
 .file-badge {
   font-family: var(--f-data);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--text-3);
-  border: 1px solid var(--border);
-  padding: 0.25rem 0.55rem;
+  color: var(--text-0);
+  background: rgba(201, 151, 91, 0.08);
+  border: 1px solid rgba(201, 151, 91, 0.55);
+  padding: 0.4rem 0.8rem;
+  transition: background var(--t), border-color var(--t), color var(--t);
 }
+.file-badge:hover { background: rgba(201, 151, 91, 0.2); border-color: var(--bronze); }
 .file-note {
   font-family: var(--f-data);
-  font-size: 0.65rem;
-  color: var(--text-3);
-  letter-spacing: 0.08em;
-  margin-left: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-1);
+  letter-spacing: 0.12em;
+  margin-left: 0.5rem;
 }
 
 /* ── 17. FOOTER ── */
@@ -1878,6 +1895,56 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   .taller-tile__title { font-size: 0.8rem; }
 }
 
+/* ── CAPACIDADES (tarjetas compactas, 4 por fila, la última fila centrada) ── */
+.svc2-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.1rem;
+}
+.svc2 { flex: 0 1 calc(25% - 0.85rem); min-width: 230px; display: flex; flex-direction: column; }
+.svc2 .dis-card__media img,
+.svc2 .dis-card__media--icon { aspect-ratio: 4 / 3; }
+.svc2 .dis-card__media--icon svg { width: 56px; height: 56px; }
+.svc2__body { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.9rem 0.5rem 1rem; flex: 1; }
+.svc2 h3.dis-card__title { font-size: 1rem; text-transform: none; letter-spacing: 0; }
+.svc2__tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: auto; padding-top: 0.3rem; }
+.svc2__tags span {
+  font-family: var(--f-data);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  border: 1px solid var(--orange-40);
+  padding: 0.12rem 0.45rem;
+}
+.svc2__link {
+  font-family: var(--f-data);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  text-decoration: none;
+  transition: color var(--t);
+}
+.svc2__link:hover { color: var(--text-0); }
+@media (max-width: 1100px) { .svc2 { flex-basis: calc(33.333% - 0.75rem); } }
+@media (max-width: 768px)  { .svc2 { flex-basis: calc(50% - 0.55rem); min-width: 0; } }
+/* Celular: tarjeta horizontal compacta (imagen cuadrada a la izquierda, texto a la derecha) */
+@media (max-width: 520px) {
+  .svc2 { flex-basis: 100%; flex-direction: row; align-items: stretch; padding: 6px; gap: 0.75rem; }
+  .svc2 .dis-card__media { flex: 0 0 34%; }
+  .svc2 .dis-card__media img, .svc2 .dis-card__media--icon { aspect-ratio: 1 / 1; height: 100%; }
+  .svc2 .dis-card__media--icon svg { width: 40px; height: 40px; }
+  .svc2__body { padding: 0.2rem 0.2rem 0.3rem 0; gap: 0.35rem; }
+  .svc2 h3.dis-card__title { font-size: 0.92rem; }
+  .svc2 .dis-card__text { font-size: 0.78rem; line-height: 1.45; }
+  .svc2__tags { display: none; }
+  .svc2:hover { transform: none; }
+}
+
 /* ── DISEÑOS Y MAQUINARIA (Proyectos) ── */
 .dis-head { text-align: center; margin: 0 auto 2rem; max-width: 640px; }
 .dis-head h3 {
@@ -2126,6 +2193,7 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   .section__head p  { font-size: 0.9rem; }
 
   .stat { flex: 0 0 50%; }
+  .stat--sectors { flex: 0 0 100%; }
 
   .mat-card__head { flex-direction: column; gap: 0.75rem; }
 

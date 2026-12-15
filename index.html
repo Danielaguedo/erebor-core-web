@@ -173,10 +173,10 @@
         <span class="stat__label">Proyectos<br>Ejecutados</span>
       </div>
       <div class="stat-sep" aria-hidden="true"></div>
-      <div class="stat reveal" style="--d:0.3s">
+      <div class="stat stat--sectors reveal" style="--d:0.3s">
         <span class="stat__num" data-target="5" data-suffix="">0</span>
         <span class="stat__label">Sectores<br>Atendidos</span>
-        <span class="stat__sectors">Minería · Construcción · Metalmecánica<br>Alimentario · Tecnología</span>
+        <span class="stat__sectors"><span>Minería</span><span>Construcción</span><span>Metalmecánica</span><span>Alimentario</span><span>Tecnología</span></span>
       </div>
     </div>
   </section>
@@ -185,223 +185,86 @@
   <section id="servicios" class="section">
     <div class="section__inner">
       <header class="section__head reveal">
-        <div class="section__tag">CAP_01</div>
         <h2>CAPACIDADES TÉCNICAS</h2>
         <p>Soluciones integrales de manufactura para la industria minera, energética y automatización.</p>
       </header>
 
-      <div class="services-grid">
-
-        <!-- CARD 01 -->
-        <article class="svc-card reveal" style="--d:0s">
-          <!--
-            FOTO 01: Torno o fresadora CNC en operación.
-            Para añadirla: reemplaza el div.img-ph con:
-            <img src="img/mecanizado-cnc.jpg" alt="Mecanizado CNC de alta precisión" loading="lazy" class="svc-photo">
-          -->
-          <figure class="svc-card__img">
-            <div class="img-ph" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
-              </svg>
-              <span>AÑADIR FOTO</span>
-            </div>
-          </figure>
-          <div class="svc-card__body">
-            <div class="svc-card__num">01</div>
-            <div class="svc-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
-              </svg>
-            </div>
-            <h3>Mecanizado CNC</h3>
-            <p>Torneado y fresado de alta precisión para ejes, bujes, engranajes y piezas complejas. Tolerancias estrictas y acabados industriales certificados.</p>
-            <div class="svc-tags"><span>TORNO</span><span>FRESADORA</span><span>CILINDRADO</span></div>
+      <!-- Capacidades: resumen corto con enlaces a la sección que lo muestra (sin repetir contenido) -->
+      <div class="svc2-grid">
+        <article class="dis-card svc2 reveal" style="--d:0.00s">
+          <div class="dis-card__media">
+            <picture><source srcset="img/cap-mecanizado.webp" type="image/webp"><img src="img/cap-mecanizado.jpg" alt="Anillo de acero mecanizado en el torno" loading="lazy" width="800" height="600"></picture>
+          </div>
+          <div class="svc2__body">
+            <h3 class="dis-card__title">Mecanizado CNC</h3>
+            <p class="dis-card__text">Torneado y fresado de precisión para ejes, bujes, engranajes y piezas complejas.</p>
+            <div class="svc2__tags"><span>Torno</span><span>Fresadora</span></div>
+            <a class="svc2__link" href="#taller">Ver en el taller →</a>
           </div>
         </article>
-
-        <!-- CARD 02 -->
-        <article class="svc-card reveal" style="--d:0.08s">
-          <!--
-            FOTO 02: Proceso de fundición de bronce o aluminio, lingotes, moldes.
-            Para añadirla: reemplaza el div.img-ph con:
-            <img src="img/fundicion-bronce.jpg" alt="Fundición de bronce en Arequipa" loading="lazy" class="svc-photo">
-          -->
-          <figure class="svc-card__img">
-            <div class="img-ph" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-                <path d="M12 2C8.5 2 6 5 6 8c0 4 6 10 6 10s6-6 6-10c0-3-2.5-6-6-6z"/>
-                <circle cx="12" cy="8" r="2"/>
-              </svg>
-              <span>AÑADIR FOTO</span>
-            </div>
-          </figure>
-          <div class="svc-card__body">
-            <div class="svc-card__num">02</div>
-            <div class="svc-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                <path d="M12 2C8 2 4 5 4 9c0 5 8 13 8 13s8-8 8-13c0-4-4-7-8-7z"/>
-                <circle cx="12" cy="9" r="2.5"/>
-              </svg>
-            </div>
-            <h3>Fundición de Metales</h3>
-            <p>Fundición de bronce (CuSn10, CuSn12) y aleaciones de aluminio para componentes industriales. Moldes a medida y control de calidad metalúrgico.</p>
-            <div class="svc-tags"><span>BRONCE</span><span>ALUMINIO</span><span>MOLDES</span></div>
+        <article class="dis-card svc2 reveal" style="--d:0.06s">
+          <div class="dis-card__media">
+            <picture><img src="img/cap-fundicion.jpg" alt="Metal al rojo en el horno de inducción" loading="lazy" width="800" height="600"></picture>
+          </div>
+          <div class="svc2__body">
+            <h3 class="dis-card__title">Fundición de metales</h3>
+            <p class="dis-card__text">Fundimos bronce y aluminio en el taller, con aleación propia y moldes a medida.</p>
+            <div class="svc2__tags"><span>Bronce</span><span>Aluminio</span><span>Moldes</span></div>
+            <a class="svc2__link" href="#materiales">Ver materiales →</a>
           </div>
         </article>
-
-        <!-- CARD 03 -->
-        <article class="svc-card reveal" style="--d:0.16s">
-          <!--
-            FOTO 03: Pantalla con modelado CAD 3D, o técnico con planos.
-            Para añadirla: reemplaza el div.img-ph con:
-            <img src="img/cad-cam.jpg" alt="Diseño CAD/CAM — Ingeniería inversa" loading="lazy" class="svc-photo">
-          -->
-          <figure class="svc-card__img">
-            <div class="img-ph" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/>
-                <polygon points="12 8 17 11 17 17 12 20 7 17 7 11"/>
-              </svg>
-              <span>AÑADIR FOTO</span>
-            </div>
-          </figure>
-          <div class="svc-card__body">
-            <div class="svc-card__num">03</div>
-            <div class="svc-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/>
-                <polygon points="12 8 17 11 17 17 12 20 7 17 7 11"/>
-              </svg>
-            </div>
-            <h3>Diseño CAD/CAM</h3>
-            <p>Digitalización de planos, modelado 3D e ingeniería inversa. Fabricamos el repuesto exacto incluso sin planos originales disponibles.</p>
-            <div class="svc-tags"><span>CAD 3D</span><span>CAM</span><span>ING. INVERSA</span></div>
+        <article class="dis-card svc2 reveal" style="--d:0.12s">
+          <div class="dis-card__media">
+            <picture><img src="img/dis-cabezal-torno-poster.jpg" alt="Despiece 3D del cabezal de torno CNC" loading="lazy" width="800" height="600"></picture>
+          </div>
+          <div class="svc2__body">
+            <h3 class="dis-card__title">Diseño CAD/CAM</h3>
+            <p class="dis-card__text">Modelado 3D, digitalización de planos e ingeniería inversa: fabricamos el repuesto aunque no existan planos.</p>
+            <div class="svc2__tags"><span>CAD 3D</span><span>CAM</span><span>Ing. inversa</span></div>
+            <a class="svc2__link" href="#proyectos">Ver diseños →</a>
           </div>
         </article>
-
-        <!-- CARD 04 -->
-        <article class="svc-card reveal" style="--d:0.24s">
-          <!--
-            FOTO 04: Chispa de corte EDM o haz láser sobre una pieza.
-            Para añadirla: reemplaza el div.img-ph con:
-            <img src="img/edm-laser.jpg" alt="Corte por electroerosión EDM" loading="lazy" class="svc-photo">
-          -->
-          <figure class="svc-card__img">
-            <div class="img-ph" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-              </svg>
-              <span>AÑADIR FOTO</span>
-            </div>
-          </figure>
-          <div class="svc-card__body">
-            <div class="svc-card__num">04</div>
-            <div class="svc-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-              </svg>
-            </div>
-            <h3>Corte Láser y EDM</h3>
-            <p>Corte por electroerosión por hilo (wire EDM) y tecnología láser para perfiles complejos, matrices y espesores de alta exigencia dimensional.</p>
-            <div class="svc-tags"><span>LÁSER</span><span>HILO EDM</span><span>MATRICES</span></div>
+        <article class="dis-card svc2 reveal" style="--d:0.18s">
+          <div class="dis-card__media dis-card__media--icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
+          </div>
+          <div class="svc2__body">
+            <h3 class="dis-card__title">Retrofit CNC y automatización</h3>
+            <p class="dis-card__text">Repotenciamos maquinaria obsoleta con controladores LinuxCNC y hardware MESA, a costo accesible.</p>
+            <div class="svc2__tags"><span>LinuxCNC</span><span>MESA</span><span>PLC</span></div>
+            <a class="svc2__link" href="#proyectos">Ver retrofit en curso →</a>
           </div>
         </article>
-
-        <!-- CARD 05 -->
-        <article class="svc-card reveal" style="--d:0.32s">
-          <!--
-            FOTO 05: Técnico revisando o reparando equipo CNC.
-            Para añadirla: reemplaza el div.img-ph con:
-            <img src="img/mantenimiento-cnc.jpg" alt="Mantenimiento de equipo CNC" loading="lazy" class="svc-photo">
-          -->
-          <figure class="svc-card__img">
-            <div class="img-ph" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-                <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
-              </svg>
-              <span>AÑADIR FOTO</span>
-            </div>
-          </figure>
-          <div class="svc-card__body">
-            <div class="svc-card__num">05</div>
-            <div class="svc-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
-              </svg>
-            </div>
-            <h3>Mantenimiento y Recuperación</h3>
-            <p>Diagnóstico de equipos CNC, reparación de componentes mecánicos y recuperación geométrica de piezas desgastadas en campo o taller.</p>
-            <div class="svc-tags"><span>DIAGNÓSTICO</span><span>REPARACIÓN</span><span>RECUPERACIÓN</span></div>
+        <article class="dis-card svc2 reveal" style="--d:0.00s">
+          <div class="dis-card__media dis-card__media--icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <div class="svc2__body">
+            <h3 class="dis-card__title">Mantenimiento y recuperación</h3>
+            <p class="dis-card__text">Diagnóstico de equipos CNC, reparación de componentes y recuperación de piezas desgastadas, en campo o taller.</p>
+            <div class="svc2__tags"><span>Diagnóstico</span><span>Reparación</span></div>
           </div>
         </article>
-
-        <!-- CARD 06 -->
-        <article class="svc-card reveal" style="--d:0.40s">
-          <!--
-            FOTO 06: Panel de control LinuxCNC instalado, o máquina retrofiteada.
-            Para añadirla: reemplaza el div.img-ph con:
-            <img src="img/retrofit-cnc.jpg" alt="Retrofit CNC con LinuxCNC — Arequipa" loading="lazy" class="svc-photo">
-          -->
-          <figure class="svc-card__img">
-            <div class="img-ph" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-                <rect x="4" y="4" width="16" height="16" rx="1"/>
-                <rect x="9" y="9" width="6" height="6"/>
-                <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>
-              </svg>
-              <span>AÑADIR FOTO</span>
-            </div>
-          </figure>
-          <div class="svc-card__body">
-            <div class="svc-card__num">06</div>
-            <div class="svc-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                <rect x="4" y="4" width="16" height="16" rx="1"/>
-                <rect x="9" y="9" width="6" height="6"/>
-                <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>
-              </svg>
-            </div>
-            <h3>Retrofit CNC y Automatización</h3>
-            <p>Repotenciación de maquinaria obsoleta integrando controladores LinuxCNC y hardware MESA. Modernizamos tu línea de producción a costo accesible.</p>
-            <div class="svc-tags"><span>LINUXCNC</span><span>MESA</span><span>PLC</span></div>
+        <article class="dis-card svc2 reveal" style="--d:0.06s">
+          <div class="dis-card__media dis-card__media--icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="svc2__body">
+            <h3 class="dis-card__title">Corte láser y EDM</h3>
+            <p class="dis-card__text">Electroerosión por hilo y corte láser para perfiles complejos y matrices de alta exigencia dimensional.</p>
+            <div class="svc2__tags"><span>Láser</span><span>Hilo EDM</span><span>Matrices</span></div>
           </div>
         </article>
-
-        <!-- CARD 07 -->
-        <article class="svc-card reveal" style="--d:0.48s">
-          <!--
-            FOTO 07: Pantalla con sitio web industrial, diseño de marca o taller con computadora.
-            Para añadirla: reemplaza el div.img-ph con:
-            <img src="img/desarrollo-web.jpg" alt="Desarrollo web industrial — Erebor Core" loading="lazy" class="svc-photo">
-          -->
-          <figure class="svc-card__img">
-            <div class="img-ph" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-                <rect x="2" y="3" width="20" height="14" rx="1"/>
-                <path d="M8 21h8M12 17v4"/>
-                <path d="M7 8l3 3-3 3M13 14h4"/>
-              </svg>
-              <span>AÑADIR FOTO</span>
-            </div>
-          </figure>
-          <div class="svc-card__body">
-            <div class="svc-card__num">07</div>
-            <div class="svc-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                <rect x="2" y="3" width="20" height="14" rx="1"/>
-                <path d="M8 21h8M12 17v4"/>
-                <path d="M7 8l3 3-3 3M13 14h4"/>
-              </svg>
-            </div>
-            <h3>Desarrollo Web Industrial</h3>
-            <p>Diseño y desarrollo de sitios corporativos premium, landing pages B2B y la infraestructura digital que talleres e ingenierías necesitan para competir en el mercado actual.</p>
-            <div class="svc-tags"><span>SITIO CORPORATIVO</span><span>B2B</span><span>INFRAESTRUCTURA</span></div>
+        <article class="dis-card svc2 reveal" style="--d:0.12s">
+          <div class="dis-card__media dis-card__media--icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="1"/><path d="M8 21h8M12 17v4"/><path d="M7 8l3 3-3 3M13 14h4"/></svg>
+          </div>
+          <div class="svc2__body">
+            <h3 class="dis-card__title">Desarrollo web industrial</h3>
+            <p class="dis-card__text">Sitios corporativos y landing pages B2B para talleres e ingenierías.</p>
+            <div class="svc2__tags"><span>Sitio corporativo</span><span>B2B</span></div>
           </div>
         </article>
-
       </div>
     </div>
   </section>
@@ -410,7 +273,6 @@
   <section id="materiales" class="section section--alt">
     <div class="section__inner">
       <header class="section__head reveal">
-        <div class="section__tag">MAT_02</div>
         <h2>MATERIALES Y ALEACIONES</h2>
         <p>Trabajamos con los materiales que la industria pesada exige. Cada aleación seleccionada y verificada para su aplicación específica.</p>
       </header>
@@ -597,7 +459,6 @@
   <section id="proceso" class="section">
     <div class="section__inner">
       <header class="section__head reveal">
-        <div class="section__tag">PROC_03</div>
         <h2>FLUJO DE TRABAJO INDUSTRIAL</h2>
         <p>Un proceso riguroso de 5 etapas garantiza la precisión en cada pieza fabricada o sistema modernizado.</p>
       </header>
@@ -758,7 +619,6 @@
   <section id="proyectos" class="section section--alt">
     <div class="section__inner">
       <header class="section__head reveal">
-        <div class="section__tag">PROJ_04</div>
         <h2>PROYECTOS REALIZADOS</h2>
         <p>Ingeniería aplicada a desafíos reales de la industria minera y energética en el sur del Perú.</p>
       </header>
