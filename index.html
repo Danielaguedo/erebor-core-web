@@ -418,21 +418,46 @@
         <!-- MATERIAL 01 — BRONCE (destacado: lo fundimos en el taller; el bronce al aluminio es aleación propia).
              No se sabe qué bronce es cada pieza de las fotos: los textos de las fotos solo dicen "bronce". -->
         <div class="mat-card mat-card--featured reveal" style="--d:0s">
-          <figure class="mat-card__img">
-            <picture>
-              <source srcset="img/material-bronce-bujes.webp" type="image/webp">
-              <img src="img/material-bronce-bujes.jpg" alt="Bujes de bronce torneados en el taller de Erebor Core"
-                   loading="lazy" class="mat-photo" width="1200" height="675">
-            </picture>
+          <!-- Visor: al pasar el mouse cambia de foto según la posición; en celular cambia al tocar -->
+          <figure class="mat-card__img mat-viewer" data-viewer>
+            <div class="mat-viewer__frame">
+              <div class="mat-viewer__slide is-active" data-name="Bujes de bronce torneados">
+                <span class="mat-viewer__bg" style="background-image: url('img/bronce-bujes.jpg')" aria-hidden="true"></span>
+                <picture>
+                  <source srcset="img/bronce-bujes.webp" type="image/webp">
+                  <img src="img/bronce-bujes.jpg" alt="Bujes de bronce torneados" loading="lazy" width="1599" height="899">
+                </picture>
+              </div>
+              <div class="mat-viewer__slide" data-name="Engranaje de bronce mecanizado">
+                <span class="mat-viewer__bg" style="background-image: url('img/bronce-engranaje-torno.jpg')" aria-hidden="true"></span>
+                <picture>
+                  <source srcset="img/bronce-engranaje-torno.webp" type="image/webp">
+                  <img src="img/bronce-engranaje-torno.jpg" alt="Engranaje de bronce mecanizado en el taller" loading="lazy" width="721" height="1600">
+                </picture>
+              </div>
+              <div class="mat-viewer__slide" data-name="Molde recién colado, al rojo">
+                <span class="mat-viewer__bg" style="background-image: url('img/bronce-molde-colado.jpg')" aria-hidden="true"></span>
+                <picture>
+                  <source srcset="img/bronce-molde-colado.webp" type="image/webp">
+                  <img src="img/bronce-molde-colado.jpg" alt="Molde recién colado, con el bronce al rojo" loading="lazy" width="1600" height="721">
+                </picture>
+              </div>
+              <span class="mat-viewer__corner" aria-hidden="true"></span>
+            </div>
+            <figcaption class="mat-viewer__cap">
+              <span class="mat-viewer__name">Bujes de bronce torneados</span>
+              <span class="mat-viewer__count">01 / 03</span>
+            </figcaption>
+            <div class="mat-viewer__dots" role="group" aria-label="Fotos de bronce">
+              <button type="button" class="is-active" aria-label="Foto 1: bujes" aria-pressed="true"></button>
+              <button type="button" aria-label="Foto 2: engranaje" aria-pressed="false"></button>
+              <button type="button" aria-label="Foto 3: colada" aria-pressed="false"></button>
+            </div>
           </figure>
           <div class="mat-card__body">
             <div class="mat-card__head">
-              <div class="mat-icon mat-icon--bronze" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>
-                  <line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/>
-                  <line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/>
-                </svg>
+              <div class="mat-el mat-el--bronze" aria-hidden="true" title="Cobre, base del bronce">
+                <span class="mat-el__n">29</span><span class="mat-el__s">Cu</span>
               </div>
               <div>
                 <div class="mat-badge">FUNDICIÓN PROPIA</div>
@@ -466,8 +491,8 @@
               <span class="mat-steps__arrow" aria-hidden="true">→</span>
               <figure>
                 <picture>
-                  <source srcset="img/bronce-anillo-mecanizado.webp" type="image/webp">
-                  <img src="img/bronce-anillo-mecanizado.jpg" alt="El mismo tipo de anillo de bronce, mecanizado en el torno" loading="lazy" width="541" height="1200">
+                  <source srcset="img/bronce-anillo-torneado.webp" type="image/webp">
+                  <img src="img/bronce-anillo-torneado.jpg" alt="Anillo de bronce torneado, con la viruta" loading="lazy" width="536" height="1000">
                 </picture>
                 <figcaption>Mecanizado</figcaption>
               </figure>
@@ -489,11 +514,8 @@
           </figure>
           <div class="mat-card__body">
             <div class="mat-card__head">
-              <div class="mat-icon mat-icon--alum" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/>
-                  <polygon points="12 8 17 11 17 17 12 20 7 17 7 11"/>
-                </svg>
+              <div class="mat-el mat-el--alum" aria-hidden="true" title="Aluminio">
+                <span class="mat-el__n">13</span><span class="mat-el__s">Al</span>
               </div>
               <div>
                 <div class="mat-badge">FUNDICIÓN · MECANIZADO</div>
@@ -536,12 +558,8 @@
           </figure>
           <div class="mat-card__body">
             <div class="mat-card__head">
-              <div class="mat-icon mat-icon--steel" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <rect x="3" y="3" width="18" height="18" rx="1"/>
-                  <line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/>
-                  <line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/>
-                </svg>
+              <div class="mat-el mat-el--steel" aria-hidden="true" title="Hierro, base del acero">
+                <span class="mat-el__n">26</span><span class="mat-el__s">Fe</span>
               </div>
               <div>
                 <div class="mat-badge">ACEROS</div>
@@ -897,6 +915,7 @@
   })();
   </script>
   <script src="js/hero.js" defer></script>
+  <script src="js/materiales.js" defer></script>
 
 </body>
 </html>
