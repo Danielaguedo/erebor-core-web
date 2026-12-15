@@ -6,7 +6,10 @@
   const media = document.querySelector('.hero__media');
   if (!media) return;
   const vids = Array.from(media.querySelectorAll('.hero__video'));
-  const btns = Array.from(document.querySelectorAll('.hero__reel-btn'));
+  const btns = Array.from(document.querySelectorAll('.hero__dot'));
+  const etiqueta = document.querySelector('.hero__reel-label');
+  const code = etiqueta && etiqueta.querySelector('.hero__reel-code');
+  const name = etiqueta && etiqueta.querySelector('.hero__reel-name');
   if (!vids.length) return;
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -48,7 +51,6 @@
     if (btns[actual]) {
       btns[actual].classList.remove('is-active');
       btns[actual].setAttribute('aria-pressed', 'false');
-      btns[actual].style.setProperty('--p', 0);
     }
     actual = n;
     const v = vids[actual];
@@ -60,6 +62,13 @@
     if (btns[actual]) {
       btns[actual].classList.add('is-active');
       btns[actual].setAttribute('aria-pressed', 'true');
+      if (code && name) {
+        etiqueta.classList.remove('is-in');
+        void etiqueta.offsetWidth; // reinicia la animación del nombre
+        code.textContent = btns[actual].dataset.code;
+        name.textContent = btns[actual].dataset.name;
+        etiqueta.classList.add('is-in');
+      }
     }
     reproducir();
     if (!reduce) cargar(vids[(actual + 1) % vids.length]);
@@ -67,9 +76,6 @@
 
   vids.forEach(function (v, k) {
     v.addEventListener('ended', function () { mostrar((k + 1) % vids.length); });
-    v.addEventListener('timeupdate', function () {
-      if (k === actual && btns[k] && v.duration) btns[k].style.setProperty('--p', v.currentTime / v.duration);
-    });
   });
   btns.forEach(function (b, k) {
     b.addEventListener('click', function () { if (k !== actual) mostrar(k); });
