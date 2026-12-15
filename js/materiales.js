@@ -1,9 +1,12 @@
 /* Visor de fotos de Materiales.
-   - Con mouse: la foto cambia según la parte de la imagen sobre la que está el puntero
-     (la imagen se divide en franjas verticales, una por foto) y vuelve a la primera al salir.
-   - Con el dedo: cada toque pasa a la foto siguiente.
-   - Los puntos de abajo también cambian la foto. */
+   - Las fotos pasan solas con fundido cada pocos segundos mientras el visor está en pantalla.
+   - Con el mouse encima se detiene; los puntos de abajo eligen la foto.
+   - En celular, tocar la foto pasa a la siguiente.
+   - Con "reducir movimiento" no pasa sola. */
 (function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PAUSA = 4000;
+
   document.querySelectorAll('[data-viewer]').forEach(function (viewer) {
     const frame = viewer.querySelector('.mat-viewer__frame');
     const slides = Array.from(viewer.querySelectorAll('.mat-viewer__slide'));
@@ -12,6 +15,9 @@
     const count = viewer.querySelector('.mat-viewer__count');
     const total = slides.length;
     let actual = 0;
+    let reloj = null;
+    let enPantalla = false;
+    let encima = false;
 
     function dos(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -26,30 +32,29 @@
       if (count) count.textContent = dos(actual + 1) + ' / ' + dos(total);
     }
 
-    // Carga las demás fotos cuando el visor se acerca a la pantalla, para que el cambio sea inmediato
-    slides.forEach(function (s) {
-      const img = s.querySelector('img');
-      if (img && 'IntersectionObserver' in window) {
-        new IntersectionObserver(function (e, o) {
-          if (e[0].isIntersecting) { img.loading = 'eager'; o.disconnect(); }
-        }, { rootMargin: '400px' }).observe(viewer);
-      }
-    });
+    function siguiente() { mostrar((actual + 1) % total); }
 
-    frame.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      const r = frame.getBoundingClientRect();
-      const n = Math.min(total - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * total)));
-      mostrar(n);
-    });
-    frame.addEventListener('pointerleave', function (e) {
-      if (e.pointerType === 'mouse') mostrar(0);
-    });
-    frame.addEventListener('pointerup', function (e) {
-      if (e.pointerType !== 'mouse') mostrar((actual + 1) % total);
-    });
+    function revisar() {
+      const debe = !reduce && enPantalla && !encima;
+      if (debe && !reloj) reloj = setInterval(siguiente, PAUSA);
+      if (!debe && reloj) { clearInterval(reloj); reloj = null; }
+    }
+
+    function reiniciar() { if (reloj) { clearInterval(reloj); reloj = null; } revisar(); }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        enPantalla = e[0].isIntersecting;
+        if (enPantalla) slides.forEach(function (s) { const i = s.querySelector('img'); if (i) i.loading = 'eager'; });
+        revisar();
+      }, { threshold: 0.3 }).observe(viewer);
+    }
+
+    frame.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { encima = true; revisar(); } });
+    frame.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { encima = false; revisar(); } });
+    frame.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') { siguiente(); reiniciar(); } });
     dots.forEach(function (d, k) {
-      d.addEventListener('click', function () { mostrar(k); });
+      d.addEventListener('click', function () { mostrar(k); reiniciar(); });
     });
   });
 })();
