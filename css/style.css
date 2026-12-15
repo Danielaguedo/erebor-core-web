@@ -1707,7 +1707,21 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
 }
 
 /* ── EN EL TALLER ── */
-.section__head .h2--bronze { color: var(--bronze); }
+/* Título en dorado brillante, con un reflejo lento que lo recorre */
+.section__head .h2--gold {
+  background: linear-gradient(100deg, #a8742a 0%, #e2b452 22%, #fff0b3 40%, #f2cf6e 55%, #c9975b 75%, #a8742a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(242, 200, 100, 0.22));
+  animation: gold-shine 7s var(--ease) infinite;
+}
+@keyframes gold-shine {
+  0%, 100% { background-position: 100% 0; }
+  50%      { background-position: 0% 0; }
+}
+@media (prefers-reduced-motion: reduce) { .section__head .h2--gold { animation: none; } }
 
 /* Doble vista vertical (diseño arriba, taller abajo) en un marco con esquinas en bronce.
    En PC: texto y pestañas a la izquierda, video a la derecha. En celular: pestañas y video. */
@@ -1716,7 +1730,7 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 3rem;
-  max-width: 980px;
+  max-width: 1020px;
   margin: 0 auto 3.5rem;
 }
 .doble__info h3 {
@@ -1754,24 +1768,22 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
 
 .doble__frame {
   position: relative;
-  width: 340px;
-  aspect-ratio: 9 / 16;
   padding: 10px;
   background: var(--bg-2);
   border: 1px solid rgba(201, 151, 91, 0.3);
   box-shadow: 0 24px 60px rgba(0,0,0,0.55);
 }
+/* Cada video con su proporción (--ar); solo se muestra el activo y aparece con fundido */
 .doble__video {
-  position: absolute;
-  inset: 10px;
-  width: calc(100% - 20px);
-  height: calc(100% - 20px);
+  display: none;
+  height: min(600px, 72vh);
+  width: auto;
+  aspect-ratio: var(--ar, 9 / 16);
   object-fit: cover;
   background: #000;
-  opacity: 0;
-  transition: opacity 0.5s var(--ease);
 }
-.doble__video.is-active { opacity: 1; }
+.doble__video.is-active { display: block; animation: doble-in 0.5s var(--ease); }
+@keyframes doble-in { from { opacity: 0; } to { opacity: 1; } }
 /* Esquinas en bronce del marco */
 .doble__frame::before, .doble__frame::after,
 .doble__corner::before, .doble__corner::after {
@@ -1843,8 +1855,8 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   .doble__info h3, .doble__info p { display: none; }
   .doble__tabs { flex-direction: row; }
   .doble__tab  { flex: 1; min-width: 0; text-align: center; font-size: 0.68rem; padding: 0.55rem 0.5rem; }
-  .doble__frame { width: 100%; max-width: 440px; margin: 0 auto; padding: 0; border: 0; box-shadow: none; max-height: 78svh; }
-  .doble__video { inset: 0; width: 100%; height: 100%; }
+  .doble__frame { width: 100%; max-width: 440px; margin: 0 auto; padding: 0; border: 0; box-shadow: none; }
+  .doble__video { width: 100%; height: auto; max-height: 78svh; }
   .taller-grid  { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; max-width: none; }
   .taller-tile  { padding: 0; aspect-ratio: 3 / 4; overflow: hidden; background: #000; }
   .taller-tile:hover { transform: none; }

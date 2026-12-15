@@ -675,11 +675,12 @@
   <section id="taller" class="section">
     <div class="section__inner">
       <header class="section__head reveal">
-        <h2 class="h2--bronze">EN EL TALLER</h2>
+        <h2 class="h2--gold">PUESTA EN MARCHA</h2>
         <p>Lo que diseñamos en 3D lo fabricamos aquí: fundición, torno, fresado y prensa, grabado en nuestro taller de Arequipa.</p>
       </header>
 
-      <!-- Del diseño a la máquina: animación del diseño (arriba) y la pieza real (abajo), en formato vertical -->
+      <!-- Del diseño a la máquina: animación del diseño (arriba) y la pieza real (abajo).
+           Adoquines en 8:9 (el video real va girado 90°, se grabó de lado); troquel en 9:16. -->
       <div class="doble reveal">
         <div class="doble__info">
           <h3>Del diseño a la máquina</h3>
@@ -690,11 +691,11 @@
           </div>
         </div>
         <div class="doble__frame">
-          <video id="doble-adoquines" class="doble__video taller-video is-active" data-src="video/doble-adoquines-v"
-                 poster="img/doble-adoquines-v-poster.jpg"
+          <video id="doble-adoquines" class="doble__video taller-video is-active" data-src="video/doble-adoquines-g"
+                 poster="img/doble-adoquines-g-poster.jpg" style="--ar: 8 / 9"
                  muted loop playsinline preload="none" role="tabpanel" aria-label="Molde de adoquines: diseño 3D y en el taller"></video>
           <video id="doble-troquel" class="doble__video taller-video" data-src="video/doble-troquel-v"
-                 poster="img/doble-troquel-v-poster.jpg"
+                 poster="img/doble-troquel-v-poster.jpg" style="--ar: 9 / 16"
                  muted loop playsinline preload="none" role="tabpanel" aria-label="Troquel de pieza en T: diseño 3D y en la prensa"></video>
           <span class="doble__corner" aria-hidden="true"></span>
         </div>
@@ -703,18 +704,18 @@
       <div class="taller-grid">
         <figure class="taller-tile reveal" style="--d:0s">
           <video class="taller-video" data-src="video/taller-crisol" poster="img/taller-crisol-poster.jpg"
-                 muted loop playsinline preload="none" aria-label="Bronce al rojo en el horno de inducción"></video>
+                 muted loop playsinline preload="none" aria-label="Cable de cobre fundiéndose en el horno de inducción"></video>
           <figcaption>
             <span class="taller-tile__tag">Fundición</span>
-            <span class="taller-tile__title">Bronce al rojo en el horno de inducción</span>
+            <span class="taller-tile__title">Fundiendo cable de cobre en el horno de inducción</span>
           </figcaption>
         </figure>
         <figure class="taller-tile reveal" style="--d:0.08s">
           <video class="taller-video" data-src="video/taller-horno" poster="img/taller-horno-poster.jpg"
-                 muted loop playsinline preload="none" aria-label="Sacando el crisol del horno"></video>
+                 muted loop playsinline preload="none" aria-label="Refundiendo piezas de bronce que no pasaron el control"></video>
           <figcaption>
             <span class="taller-tile__tag">Fundición</span>
-            <span class="taller-tile__title">Sacando el crisol del horno</span>
+            <span class="taller-tile__title">Refundiendo piezas de bronce que no salieron bien</span>
           </figcaption>
         </figure>
         <figure class="taller-tile reveal" style="--d:0.16s">
