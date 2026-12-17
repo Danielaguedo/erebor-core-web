@@ -642,6 +642,51 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
 }
 .stat__sectors span:hover { background: rgba(255, 102, 0, 0.18); border-color: var(--orange); }
 
+/* Sectores que atendemos (reemplaza a las cifras sin confirmar) */
+.sectores { flex-direction: column; align-items: center; padding-top: 2.25rem; padding-bottom: 2.25rem; gap: 1.5rem; }
+.sectores__titulo {
+  font-family: var(--f-data);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.sectores__lista {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: 900px;
+}
+.sector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.25rem 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--bg-1);
+  transition: border-color var(--t);
+}
+.sector:hover { border-color: var(--orange-40); }
+.sector i { font-size: 1.6rem; color: var(--orange); }
+.sector span {
+  font-family: var(--f-data);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-0);
+}
+@media (max-width: 768px) {
+  .sectores__lista { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; }
+  .sector { grid-column: span 2; padding: 1rem 0.25rem; }
+  .sector:nth-child(4) { grid-column: 2 / span 2; }
+  .sector span { font-size: 0.8rem; letter-spacing: 0.04em; }
+}
+
 /* ── 11. SECTIONS (generic) ── */
 .section {
   padding: 100px 5%;
