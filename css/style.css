@@ -2274,3 +2274,111 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
 
   /* Compact WA float on very small screens */
 }
+
+/* ============================================================
+   ESCRITORIO COMPACTO (2026-12-17)
+   En PC la página se veía dispersa: mucho aire entre secciones,
+   títulos centrados y contacto en una sola columna angosta.
+   Todo esto aplica solo desde 1024 px; el celular no cambia.
+   ============================================================ */
+body { counter-reset: sec; }
+
+@media (min-width: 1024px) {
+  .section { padding: 76px 5%; }
+
+  /* Títulos de sección tipo plano: número, título a la izquierda y texto a la derecha */
+  .section__head {
+    counter-increment: sec;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    column-gap: 3rem;
+    align-items: end;
+    text-align: left;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-2);
+  }
+  .section__head::before {
+    content: counter(sec, decimal-leading-zero) " /";
+    grid-column: 1; grid-row: 1;
+    font-family: var(--f-data);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--orange);
+    margin-bottom: 0.4rem;
+  }
+  .section__head h2 { grid-column: 1; grid-row: 2; margin: 0; justify-self: start; }
+  .section__head p  { grid-column: 2; grid-row: 2; margin: 0; max-width: none; }
+
+  /* Sectores: una sola fila compacta */
+  .sectores { flex-direction: row; gap: 2.5rem; padding-top: 1.1rem; padding-bottom: 1.1rem; }
+  .sectores__titulo { flex: 0 0 auto; max-width: 9rem; line-height: 1.5; }
+  .sectores__lista { max-width: none; flex: 1; gap: 0.75rem; }
+  .sector { flex-direction: row; justify-content: center; gap: 0.6rem; padding: 0.8rem 0.5rem; }
+  .sector i { font-size: 1.15rem; }
+  .sector span { font-size: 0.85rem; }
+
+  /* Bronces: la foto llena todo el alto de la tarjeta, sin franjas vacías */
+  .mat-card--featured .mat-viewer { justify-content: stretch; padding: 1.25rem; }
+  .mat-card--featured .mat-viewer__frame { flex: 1; aspect-ratio: auto; min-height: 320px; }
+  .mat-card--featured .mat-viewer__slide img { object-fit: cover; }
+
+  /* Proceso y Puesta en marcha tienen el mismo fondo: menos aire entre las dos */
+  #proceso { padding-bottom: 32px; }
+
+  /* Flujo de trabajo: textos más anchos para que no queden columnas largas */
+  .proc-step p { max-width: 210px; font-size: 0.85rem; }
+
+  /* Proyectos y diseños: usan todo el ancho */
+  .dis-grid { max-width: none; margin-bottom: 3rem; }
+  .dis-grid--proj { margin-bottom: 3.5rem; }
+  .dis-head {
+    max-width: none;
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+    text-align: left;
+    margin-bottom: 1.5rem;
+  }
+  .dis-head h3 { flex: 0 0 auto; margin: 0; }
+  .dis-head p { margin: 0; }
+
+  /* Contacto: dos columnas dentro de un recuadro */
+  .cta-section { padding-top: 64px; padding-bottom: 64px; }
+  .cta-box {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 4rem;
+    align-items: start;
+    text-align: left;
+    padding: 3rem 3.5rem;
+    background: var(--bg-1);
+    border: 1px solid var(--border-2);
+  }
+  .cta-box__deco { left: 3.5rem; transform: none; }
+  .cta-box__tag   { grid-column: 1; grid-row: 1; margin-bottom: 1rem; }
+  .cta-box h2     { grid-column: 1; grid-row: 2; }
+  .cta-box > p    { grid-column: 1; grid-row: 3; margin: 0 0 2rem; max-width: 440px; }
+  .file-formats   { grid-column: 1; grid-row: 4; justify-content: flex-start; margin: 0; }
+  .cta-actions    { grid-column: 2; grid-row: 1 / 3; align-items: stretch; margin-bottom: 1.5rem; }
+  .cta-place      { grid-column: 2; grid-row: 3 / 5; align-items: flex-start; margin: 0; gap: 0.75rem; }
+  .cta-actions > .cta-phones,
+  .cta-actions > .cta-emails { max-width: none; }
+  .cta-phones { display: grid; grid-template-columns: 1fr 1fr; }
+  .cta-phones .btn { justify-content: center; }
+  .cta-emails { display: grid; grid-template-columns: 1fr; }
+  .cta-emails .btn { justify-content: flex-start; }
+  .cta-place p { margin: 0; max-width: none; }
+}
+
+@media (min-width: 1200px) {
+  /* Portada más baja y la animación más cerca del texto */
+  .hero { height: min(100svh, 760px); min-height: 620px; }
+  .hero__video {
+    right: max(2%, calc((100% - var(--max-w)) / 2 - 40px));
+    width: min(50vw, 820px);
+  }
+  .hero__scroll { display: none; }
+}
