@@ -1576,6 +1576,7 @@ button { cursor: pointer; background: none; border: none; font: inherit; color: 
   max-width: 420px;
 }
 .cta-place p i { color: var(--orange); margin-right: 0.35rem; }
+.cta-place p { margin: 0 auto; }
 
 .file-formats {
   display: flex;
